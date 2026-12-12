@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Verify Museum metadata and exact committed lexical publication bytes."""
+"""Verify the live visitor read, Museum metadata and approved publication assets."""
 import hashlib
 import json
 import os
 from pathlib import Path
 import struct
+import subprocess
 import time
 from urllib.request import Request, urlopen
 from check_release import settings
@@ -62,6 +63,14 @@ for attempt in range(8):
         assert 'window.UNFINISHED_SAMPLES=' in demo_samples, 'Demo samples missing'
         assert "window.UNFINISHED_VERSION='0.5.0'" in (unfinished / 'app.js').read_text(), 'Wrong demo version'
         assert 'Beyond Beautiful' not in demo_samples and 'THE WRECKAGE ARRANGED ME' not in demo_samples, 'Private title leakage in demo'
+        # A valid Pages shell can still leave visitors blocked by an unavailable
+        # publication service. Run the checkout's reader only after verifying
+        # the deployed inputs. Never execute code downloaded from the website.
+        for asset in ('admin/cms-config.js', 'admin/public-overlay.js'):
+            assert f'src="{asset}"' in html, f'Missing visitor script: {asset}'
+            assert get(asset) == (lexical.parent / asset).read_bytes(), f'Stale visitor script: {asset}'
+        subprocess.run(['node', str(Path(__file__).with_name('verify_museum_access.mjs'))],
+                       check=True, timeout=20)
         print(f'Public v{version} verified: Museum metadata and preview; {len(checks)} exact lexical files; {len(catalog["terms"])} public terms; {len(demo_files)} exact fictional Unfinished demo assets.')
         break
     except Exception:
