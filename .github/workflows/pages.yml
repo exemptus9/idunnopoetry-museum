@@ -64,6 +64,7 @@ jobs:
       - name: Verify archive preservation and scripts
         run: |
           python -m unittest discover -s scripts -p 'test_*.py' -v
+          python scripts/test_social_metadata.py
           node --check museum-static/museum.js
           NODE_PATH="$GITHUB_WORKSPACE/scripts/dom-tests/node_modules" node scripts/test_observatory_traffic.cjs
           node --check museum-static/version.js
