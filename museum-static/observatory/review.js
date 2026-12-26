@@ -130,7 +130,7 @@ export function parseDefinitionProposals(catalog, input) {
   const seen = new Set();
   return rows.map((row, index) => {
     if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).some(key => !['id','definition'].includes(key)) || typeof row.id !== 'string' || typeof row.definition !== 'string') {
-      throw new Error(`Proposal ${index + 1} must contain only a stable id and a definition string.`);
+      throw new Error(`Proposal ${index + 1} must contain exactly a stable id and a definition string.`);
     }
     if (seen.has(row.id)) throw new Error(`Duplicate proposal ID: ${row.id}`);
     seen.add(row.id);
