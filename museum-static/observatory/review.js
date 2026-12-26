@@ -183,7 +183,7 @@ export function mountReviewWorkbench(container,catalog) {
   const dashboard = document.createElement('section');
   dashboard.className = 'definition-studio-dashboard';
   dashboard.setAttribute('aria-label','Definition coverage dashboard');
-  dashboard.innerHTML = `<div class="desk-heading"><div><p class="eyebrow">Definition Studio / corpus health</p><h2>225 entries. Every meaning has a history.</h2></div><p>Coverage is measured from the current approved public snapshot. A definition can be recovered, inferred, or author-supplied; those are not interchangeable.</p></div><div class="definition-metrics">
+  dashboard.innerHTML = `<div class="desk-heading"><div><p class="eyebrow">Definition Studio / corpus health</p><h2>${definitionMetrics.total} entries. Every meaning has a history.</h2></div><p>Coverage is measured from the current approved public snapshot. A definition can be recovered, inferred, or author-supplied; those are not interchangeable.</p></div><div class="definition-metrics">
     <article><span>Catalog entries</span><strong>${definitionMetrics.total}</strong></article>
     <article><span>With a definition</span><strong>${definitionMetrics.defined}</strong><small>${Math.round(definitionMetrics.defined / Math.max(1,definitionMetrics.total) * 100)}% coverage</small></article>
     <article class="metric-attention"><span>Awaiting definition</span><strong>${definitionMetrics.missing.length}</strong><small>Priority completion queue</small></article>
