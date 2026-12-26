@@ -64,7 +64,6 @@ jobs:
       - name: Verify archive preservation and scripts
         run: |
           python -m unittest discover -s scripts -p 'test_*.py' -v
-          python scripts/test_social_metadata.py
           node --check museum-static/museum.js
           NODE_PATH="$GITHUB_WORKSPACE/scripts/dom-tests/node_modules" node scripts/test_observatory_traffic.cjs
           node --check museum-static/version.js
@@ -87,6 +86,7 @@ jobs:
         run: |
           python -m pip install 'cairosvg>=2.7,<3'
           python scripts/check_release.py --render-preview
+          python scripts/test_social_metadata.py
 
       - name: Verify complete museum
         shell: bash
