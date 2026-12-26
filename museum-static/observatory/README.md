@@ -199,3 +199,12 @@ interaction, screen-reader behavior, contrast, and responsive appearance still
 require actual browser/device QA; semantic HTML and CSS are not proof of full
 WCAG conformance. No live AI, background collision research, or private archival
 synchronization is claimed by this interface.
+
+
+## Definition Studio (December 2026)
+
+The Author's Desk review route now includes a corpus coverage dashboard and a guarded proposal-import worksheet. It counts defined, undefined, inferred, recovered, and open-review records from the loaded approved public snapshot. The worksheet exports blank `{id, definition}` rows and can copy a drafting prompt containing only public lexical metadata for entries without definitions.
+
+Import accepts only stable IDs and definition text for existing, non-Canon entries that currently have no definition. It rejects duplicate IDs, unknown IDs, malformed fields, blank/oversized definitions, and any attempt to overwrite an existing definition. Imported text is staged as `inferred_definition`, with an `inferred` evidence basis, `meaning_inferred` and `author_decision` review flags, and an `ai_proposal` tag. It is not automatically accepted, promoted to Lexicon, or made Canon. The exact batch remains subject to the existing before/after review, owner-authenticated GitHub workflow, and explicit publication confirmation. The static interface does not call an AI service; the operator obtains candidate text separately and imports it for review.
+
+The dashboard and importer do not claim a numerical probability of correctness. AI confidence is not a calibrated statistic and must not be fabricated.
