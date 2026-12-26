@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "Metricool",
+    "network": "Threads",
+    "account": "@idunnopoetry",
+    "brandId": "6981690"
+  },
+  "generatedOn": "2026-12-26",
+  "range": {
+    "from": "2026-09-15",
+    "through": "2026-12-26",
+    "timezone": "America/New_York"
+  },
+  "coverage": {
+    "postRows": 1171,
+    "textBearingPosts": 349,
+    "matchedPosts": 43,
+    "matchedHeadwords": 45,
+    "matchMethod": "Case-insensitive exact headword match with Unicode letter/number boundaries; no fuzzy or morphological expansion."
+  },
+  "methodology": {
+    "metricWindow": "Provider accumulation window unspecified. These are provider-reported observations retrieved on 2026-12-26, not lifetime totals or period growth.",
+    "interpretation": "These are posts from the author's own account. They show where a lexical item appeared and how those posts performed; they do not establish independent adoption or public popularity of the word.",
+    "missingValues": "Null means the provider did not return that metric; it is not zero.",
+    "overlap": "A single post may mention multiple headwords. Its metrics appear under each matching headword and must not be summed across terms.",
+    "textCoverage": "Only rows with returned post text were eligible for exact lexical matching. The scan is incomplete where the provider did not return text."
+  },
+  "terms": {
+    "idunnopoetry": {
+      "term": "IDunnoPoetry",
+      "slug": "idunnopoetry",
+      "posts": [
+        {
+          "postId": "18141251444506783",
+          "publishedRaw": "20261225001059",
+          "url": "https://www.threads.com/@idunnopoetry/post/DhWdaNTD3pS",
+          "views": 20,
+          "likes": null,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 0
+        },
+        {
+          "postId": "17989116269892310",
+          "publishedRaw": "20261127000219",
+          "url": "https://www.threads.com/@idunnopoetry/post/DgOWKQ1ADEx",
+          "views": 79,
+          "likes": 3,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 3.7974683544303796
+        },
+        {
+          "postId": "18129587296684017",
+          "publishedRaw": "20260927214346",
+          "url": "https://www.threads.com/@idunnopoetry/post/DdzmnBtlijh",
+          "views": 74,
+          "likes": 2,
+          "replies": 2,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 5.405405405405405
+        },
+        {
+          "postId": "18129739714689214",
+          "publishedRaw": "20260921135147",
+          "url": "https://www.threads.com/@idunnopoetry/post/DdjT04lDvio",
+          "views": 128,
+          "likes": 9,
+          "replies": 3,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 9.375
+        }
+      ],
+      "observedViews": 301,
+      "viewsKnown": 4,
+      "observedLikes": 14,
+      "likesKnown": 3,
+      "observedReplies": 5,
+      "repliesKnown": 2,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "brandonmeant": {
+      "term": "BrandonMeant",
+      "slug": "brandonmeant",
+      "posts": [
+        {
+          "postId": "18134283859643451",
+          "publishedRaw": "20260926172909",
+          "url": "https://www.threads.com/@idunnopoetry/post/DdwkrSeFukF",
+          "views": 49,
+          "likes": 4,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 10.204081632653061
+        }
+      ],
+      "observedViews": 49,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "cognitive-fingerprint": {
+      "term": "cognitive fingerprint",
+      "slug": "cognitive-fingerprint",
+      "posts": [
+        {
+          "postId": "18093659930406294",
+          "publishedRaw": "20260921012300",
+          "url": "https://www.threads.com/@idunnopoetry/post/Ddh-Ii0AKlz",
+          "views": 487,
+          "likes": 16,
+          "replies": 4,
+          "reposts": 1,
+          "quotes": 2,
+          "shares": null,
+          "engagement": 4.722792607802875
+        }
+      ],
+      "observedViews": 487,
+      "viewsKnown": 1,
+      "observedLikes": 16,
+      "likesKnown": 1,
+      "observedReplies": 4,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 2,
+      "quotesKnown": 1,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "sonic-circuitry": {
+      "term": "Sonic circuitry",
+      "slug": "sonic-circuitry",
+      "posts": [
+        {
+          "postId": "18093659930406294",
+          "publishedRaw": "20260921012300",
+          "url": "https://www.threads.com/@idunnopoetry/post/Ddh-Ii0AKlz",
+          "views": 487,
+          "likes": 16,
+          "replies": 4,
+          "reposts": 1,
+          "quotes": 2,
+          "shares": null,
+          "engagement": 4.722792607802875
+        }
+      ],
+      "observedViews": 487,
+      "viewsKnown": 1,
+      "observedLikes": 16,
+      "likesKnown": 1,
+      "observedReplies": 4,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 2,
+      "quotesKnown": 1,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "traumadebt": {
+      "term": "traumaDebt",
+      "slug": "traumadebt",
+      "posts": [
+        {
+          "postId": "18130854742767563",
+          "publishedRaw": "20261011135441",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeW0DlWlnSK",
+          "views": 150,
+          "likes": 7,
+          "replies": 2,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6
+        }
+      ],
+      "observedViews": 150,
+      "viewsKnown": 1,
+      "observedLikes": 7,
+      "likesKnown": 1,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "portmantres": {
+      "term": "Portmantrés",
+      "slug": "portmantres",
+      "posts": [
+        {
+          "postId": "18218671276338507",
+          "publishedRaw": "20261011021613",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeVkH6lgFl2",
+          "views": 72,
+          "likes": 4,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.944444444444445
+        }
+      ],
+      "observedViews": 72,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "autolexigenesis": {
+      "term": "Autolexigenesis",
+      "slug": "autolexigenesis",
+      "posts": [
+        {
+          "postId": "18026558657921477",
+          "publishedRaw": "20261010150001",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeUWvPkDn_V",
+          "views": 170,
+          "likes": 8,
+          "replies": 4,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.0588235294117645
+        }
+      ],
+      "observedViews": 170,
+      "viewsKnown": 1,
+      "observedLikes": 8,
+      "likesKnown": 1,
+      "observedReplies": 4,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "crisisociety": {
+      "term": "Crisisociety",
+      "slug": "crisisociety",
+      "posts": [
+        {
+          "postId": "18139520611724185",
+          "publishedRaw": "20261010134344",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeUOAdRFjC1",
+          "views": 44,
+          "likes": 3,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.818181818181818
+        },
+        {
+          "postId": "17912678298469563",
+          "publishedRaw": "20261010133523",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeUNDYxlgoD",
+          "views": 46,
+          "likes": 5,
+          "replies": 2,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 15.217391304347826
+        }
+      ],
+      "observedViews": 90,
+      "viewsKnown": 2,
+      "observedLikes": 8,
+      "likesKnown": 2,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "psyciety": {
+      "term": "Psyciety",
+      "slug": "psyciety",
+      "posts": [
+        {
+          "postId": "18118521197275213",
+          "publishedRaw": "20261109130325",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfhZLGICkpd",
+          "views": 38,
+          "likes": 7,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 21.05263157894737
+        },
+        {
+          "postId": "18139520611724185",
+          "publishedRaw": "20261010134344",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeUOAdRFjC1",
+          "views": 44,
+          "likes": 3,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.818181818181818
+        }
+      ],
+      "observedViews": 82,
+      "viewsKnown": 2,
+      "observedLikes": 10,
+      "likesKnown": 2,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "lexicision": {
+      "term": "Lexicision",
+      "slug": "lexicision",
+      "posts": [
+        {
+          "postId": "18109576370338859",
+          "publishedRaw": "20261108180356",
+          "url": "https://www.threads.com/@idunnopoetry/post/DffWxZqCoQD",
+          "views": 35,
+          "likes": 2,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.571428571428571
+        },
+        {
+          "postId": "17912678298469563",
+          "publishedRaw": "20261010133523",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeUNDYxlgoD",
+          "views": 46,
+          "likes": 5,
+          "replies": 2,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 15.217391304347826
+        }
+      ],
+      "observedViews": 81,
+      "viewsKnown": 2,
+      "observedLikes": 7,
+      "likesKnown": 2,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "demonoscopy": {
+      "term": "Demonoscopy",
+      "slug": "demonoscopy",
+      "posts": [
+        {
+          "postId": "18117629539971474",
+          "publishedRaw": "20261010112053",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeT9qNzFizD",
+          "views": 60,
+          "likes": 5,
+          "replies": 2,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 13.333333333333334
+        }
+      ],
+      "observedViews": 60,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "creativigenesis": {
+      "term": "Creativigenesis",
+      "slug": "creativigenesis",
+      "posts": [
+        {
+          "postId": "17864699556678369",
+          "publishedRaw": "20261002175357",
+          "url": "https://www.threads.com/@idunnopoetry/post/DeAESH8lqBL",
+          "views": 282,
+          "likes": 15,
+          "replies": null,
+          "reposts": 2,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.028368794326241
+        }
+      ],
+      "observedViews": 282,
+      "viewsKnown": 1,
+      "observedLikes": 15,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 2,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "subtlespeak": {
+      "term": "Subtlespeak",
+      "slug": "subtlespeak",
+      "posts": [
+        {
+          "postId": "18651380950037874",
+          "publishedRaw": "20261001161418",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd9UFbIAOr7",
+          "views": 61,
+          "likes": 4,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.557377049180328
+        }
+      ],
+      "observedViews": 61,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "collapstrophe": {
+      "term": "collapstrophe",
+      "slug": "collapstrophe",
+      "posts": [
+        {
+          "postId": "18126957127867460",
+          "publishedRaw": "20260930184932",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd7BDeQFrc_",
+          "views": 43,
+          "likes": 5,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 11.627906976744185
+        }
+      ],
+      "observedViews": 43,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "illogicational": {
+      "term": "Illogicational",
+      "slug": "illogicational",
+      "posts": [
+        {
+          "postId": "18106427339237801",
+          "publishedRaw": "20260930160754",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd6ujsmFgeC",
+          "views": 53,
+          "likes": 3,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.547169811320755
+        }
+      ],
+      "observedViews": 53,
+      "viewsKnown": 1,
+      "observedLikes": 3,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "psycheligion": {
+      "term": "psycheligion",
+      "slug": "psycheligion",
+      "posts": [
+        {
+          "postId": "18073256540480763",
+          "publishedRaw": "20260930124608",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd6Xd1yETqO",
+          "views": 114,
+          "likes": 4,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.385964912280702
+        }
+      ],
+      "observedViews": 114,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "psycheligious": {
+      "term": "Psycheligious",
+      "slug": "psycheligious",
+      "posts": [
+        {
+          "postId": "18073256540480763",
+          "publishedRaw": "20260930124608",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd6Xd1yETqO",
+          "views": 114,
+          "likes": 4,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.385964912280702
+        }
+      ],
+      "observedViews": 114,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "apropoetry": {
+      "term": "Apropoetry",
+      "slug": "apropoetry",
+      "posts": [
+        {
+          "postId": "18051846404595382",
+          "publishedRaw": "20260930021535",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd5PTkqETR_",
+          "views": 109,
+          "likes": 2,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 2.7522935779816513
+        }
+      ],
+      "observedViews": 109,
+      "viewsKnown": 1,
+      "observedLikes": 2,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "suffralchemize": {
+      "term": "Suffralchemize",
+      "slug": "suffralchemize",
+      "posts": [
+        {
+          "postId": "18223256383338557",
+          "publishedRaw": "20260930012357",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd5JZeZkTk9",
+          "views": 82,
+          "likes": 9,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 10.975609756097562
+        }
+      ],
+      "observedViews": 82,
+      "viewsKnown": 1,
+      "observedLikes": 9,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "suffralchemy": {
+      "term": "Suffralchemy",
+      "slug": "suffralchemy",
+      "posts": [
+        {
+          "postId": "18223256383338557",
+          "publishedRaw": "20260930012357",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dd5JZeZkTk9",
+          "views": 82,
+          "likes": 9,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 10.975609756097562
+        }
+      ],
+      "observedViews": 82,
+      "viewsKnown": 1,
+      "observedLikes": 9,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "camelbirding": {
+      "term": "Camelbirding",
+      "slug": "camelbirding",
+      "posts": [
+        {
+          "postId": "18152620276555191",
+          "publishedRaw": "20261025191546",
+          "url": "https://www.threads.com/@idunnopoetry/post/De7b7e_FtUM",
+          "views": 335,
+          "likes": 5,
+          "replies": 2,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 2.08955223880597
+        }
+      ],
+      "observedViews": 335,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "neverwonderland": {
+      "term": "NeverWonderLand",
+      "slug": "neverwonderland",
+      "posts": [
+        {
+          "postId": "18136667989655894",
+          "publishedRaw": "20261025123617",
+          "url": "https://www.threads.com/@idunnopoetry/post/De6uNq-limZ",
+          "views": 65,
+          "likes": 2,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.615384615384615
+        }
+      ],
+      "observedViews": 65,
+      "viewsKnown": 1,
+      "observedLikes": 2,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "lexignition": {
+      "term": "Lexignition",
+      "slug": "lexignition",
+      "posts": [
+        {
+          "postId": "18219927148350206",
+          "publishedRaw": "20261024211207",
+          "url": "https://www.threads.com/@idunnopoetry/post/De5Ecx-EkiS",
+          "views": 222,
+          "likes": 8,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.054054054054054
+        }
+      ],
+      "observedViews": 222,
+      "viewsKnown": 1,
+      "observedLikes": 8,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "lexideus": {
+      "term": "Lexideus",
+      "slug": "lexideus",
+      "posts": [
+        {
+          "postId": "18111533795609654",
+          "publishedRaw": "20261024173635",
+          "url": "https://www.threads.com/@idunnopoetry/post/De4ryO5lmdY",
+          "views": 69,
+          "likes": 3,
+          "replies": 1,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.246376811594203
+        }
+      ],
+      "observedViews": 69,
+      "viewsKnown": 1,
+      "observedLikes": 3,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "glossolexia": {
+      "term": "Glossolexia",
+      "slug": "glossolexia",
+      "posts": [
+        {
+          "postId": "17878610265651454",
+          "publishedRaw": "20261023154649",
+          "url": "https://www.threads.com/@idunnopoetry/post/De16bZKlu9o",
+          "views": 115,
+          "likes": 3,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 2.608695652173913
+        }
+      ],
+      "observedViews": 115,
+      "viewsKnown": 1,
+      "observedLikes": 3,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "sabatoid": {
+      "term": "Sabatoid",
+      "slug": "sabatoid",
+      "posts": [
+        {
+          "postId": "17958282210252528",
+          "publishedRaw": "20261019175333",
+          "url": "https://www.threads.com/@idunnopoetry/post/Der1wJZFgYQ",
+          "views": 110,
+          "likes": 11,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 10.909090909090908
+        }
+      ],
+      "observedViews": 110,
+      "viewsKnown": 1,
+      "observedLikes": 11,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "survivewill": {
+      "term": "SurviveWill",
+      "slug": "survivewill",
+      "posts": [
+        {
+          "postId": "18095026871161860",
+          "publishedRaw": "20261019154935",
+          "url": "https://www.threads.com/@idunnopoetry/post/DernkK5lvz9",
+          "views": 68,
+          "likes": 5,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.352941176470588
+        }
+      ],
+      "observedViews": 68,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "dim-mentionally": {
+      "term": "Dim-mentionally",
+      "slug": "dim-mentionally",
+      "posts": [
+        {
+          "postId": "17906757168570945",
+          "publishedRaw": "20261019133814",
+          "url": "https://www.threads.com/@idunnopoetry/post/DerYiFHlhVP",
+          "views": 69,
+          "likes": 2,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 2.898550724637681
+        }
+      ],
+      "observedViews": 69,
+      "viewsKnown": 1,
+      "observedLikes": 2,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "lexical-observatory": {
+      "term": "Lexical Observatory",
+      "slug": "lexical-observatory",
+      "posts": [
+        {
+          "postId": "18133451062761122",
+          "publishedRaw": "20261017013345",
+          "url": "https://www.threads.com/@idunnopoetry/post/Dek8CDsgLNP",
+          "views": 43,
+          "likes": 2,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.976744186046512
+        }
+      ],
+      "observedViews": 43,
+      "viewsKnown": 1,
+      "observedLikes": 2,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "possibility-lag": {
+      "term": "Possibility Lag",
+      "slug": "possibility-lag",
+      "posts": [
+        {
+          "postId": "18133027750743514",
+          "publishedRaw": "20261016171907",
+          "url": "https://www.threads.com/@idunnopoetry/post/DekDbV5Fkeq",
+          "views": 66,
+          "likes": 4,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 6.0606060606060606
+        }
+      ],
+      "observedViews": 66,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "innertainment": {
+      "term": "innertainment",
+      "slug": "innertainment",
+      "posts": [
+        {
+          "postId": "18109576370338859",
+          "publishedRaw": "20261108180356",
+          "url": "https://www.threads.com/@idunnopoetry/post/DffWxZqCoQD",
+          "views": 35,
+          "likes": 2,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.571428571428571
+        }
+      ],
+      "observedViews": 35,
+      "viewsKnown": 1,
+      "observedLikes": 2,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "intension": {
+      "term": "InTension",
+      "slug": "intension",
+      "posts": [
+        {
+          "postId": "18415280881093436",
+          "publishedRaw": "20261106180122",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfaM4ljiLt8",
+          "views": 49,
+          "likes": 4,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.16326530612245
+        }
+      ],
+      "observedViews": 49,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "emotional-radiation": {
+      "term": "Emotional Radiation",
+      "slug": "emotional-radiation",
+      "posts": [
+        {
+          "postId": "18050840306815582",
+          "publishedRaw": "20261105180143",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfXoIlADdNM",
+          "views": 55,
+          "likes": 3,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 5.454545454545454
+        }
+      ],
+      "observedViews": 55,
+      "viewsKnown": 1,
+      "observedLikes": 3,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "cortexual": {
+      "term": "Cortexual",
+      "slug": "cortexual",
+      "posts": [
+        {
+          "postId": "18074974190761936",
+          "publishedRaw": "20261104145727",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfUuUQJFieR",
+          "views": 133,
+          "likes": 8,
+          "replies": 2,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.270676691729323
+        }
+      ],
+      "observedViews": 133,
+      "viewsKnown": 1,
+      "observedLikes": 8,
+      "likesKnown": 1,
+      "observedReplies": 2,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "vibrato-bravado": {
+      "term": "vibrato bravado",
+      "slug": "vibrato-bravado",
+      "posts": [
+        {
+          "postId": "17902538106604607",
+          "publishedRaw": "20261103155112",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfSPrE3Fggi",
+          "views": 161,
+          "likes": 12,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.074534161490684
+        }
+      ],
+      "observedViews": 161,
+      "viewsKnown": 1,
+      "observedLikes": 12,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "sobrato": {
+      "term": "Sobrato",
+      "slug": "sobrato",
+      "posts": [
+        {
+          "postId": "17928490830426152",
+          "publishedRaw": "20261103154957",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfSPh80lq9u",
+          "views": 91,
+          "likes": 7,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 8.791208791208792
+        }
+      ],
+      "observedViews": 91,
+      "viewsKnown": 1,
+      "observedLikes": 7,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "eloette": {
+      "term": "eloette",
+      "slug": "eloette",
+      "posts": [
+        {
+          "postId": "18251628868311724",
+          "publishedRaw": "20261102015855",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfOLoaJAHnQ",
+          "views": 163,
+          "likes": 5,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 3.067484662576687
+        }
+      ],
+      "observedViews": 163,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "eloexa": {
+      "term": "Eloexa",
+      "slug": "eloexa",
+      "posts": [
+        {
+          "postId": "18251628868311724",
+          "publishedRaw": "20261102015855",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfOLoaJAHnQ",
+          "views": 163,
+          "likes": 5,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 3.067484662576687
+        }
+      ],
+      "observedViews": 163,
+      "viewsKnown": 1,
+      "observedLikes": 5,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "aquiancy": {
+      "term": "Aquiancy",
+      "slug": "aquiancy",
+      "posts": [
+        {
+          "postId": "18105444803346648",
+          "publishedRaw": "20261030163925",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfICAwKltZX",
+          "views": 86,
+          "likes": 4,
+          "replies": null,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 5.813953488372093
+        }
+      ],
+      "observedViews": 86,
+      "viewsKnown": 1,
+      "observedLikes": 4,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "viscrypt": {
+      "term": "Viscrypt",
+      "slug": "viscrypt",
+      "posts": [
+        {
+          "postId": "18450286867124209",
+          "publishedRaw": "20261029154700",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfFXN-Clg7s",
+          "views": 41,
+          "likes": 1,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.878048780487805
+        }
+      ],
+      "observedViews": 41,
+      "viewsKnown": 1,
+      "observedLikes": 1,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "viscryptic": {
+      "term": "Viscryptic",
+      "slug": "viscryptic",
+      "posts": [
+        {
+          "postId": "18450286867124209",
+          "publishedRaw": "20261029154700",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfFXN-Clg7s",
+          "views": 41,
+          "likes": 1,
+          "replies": 1,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 4.878048780487805
+        }
+      ],
+      "observedViews": 41,
+      "viewsKnown": 1,
+      "observedLikes": 1,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "hierarchical-conscription": {
+      "term": "hierarchical conscription",
+      "slug": "hierarchical-conscription",
+      "posts": [
+        {
+          "postId": "17876864958584740",
+          "publishedRaw": "20261029151010",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfFTAQkFhdD",
+          "views": 90,
+          "likes": 7,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.777777777777778
+        }
+      ],
+      "observedViews": 90,
+      "viewsKnown": 1,
+      "observedLikes": 7,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "raincarnation": {
+      "term": "Raincarnation",
+      "slug": "raincarnation",
+      "posts": [
+        {
+          "postId": "18209413909374641",
+          "publishedRaw": "20261112024018",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfoAUQ4gPgZ",
+          "views": 88,
+          "likes": 10,
+          "replies": 1,
+          "reposts": 1,
+          "quotes": null,
+          "shares": null,
+          "engagement": 13.636363636363637
+        }
+      ],
+      "observedViews": 88,
+      "viewsKnown": 1,
+      "observedLikes": 10,
+      "likesKnown": 1,
+      "observedReplies": 1,
+      "repliesKnown": 1,
+      "observedReposts": 1,
+      "repostsKnown": 1,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "casually-causal": {
+      "term": "Casually Causal",
+      "slug": "casually-causal",
+      "posts": [
+        {
+          "postId": "18391695106225479",
+          "publishedRaw": "20261128203526",
+          "url": "https://www.threads.com/@idunnopoetry/post/DgTIE0CEl7S",
+          "views": 76,
+          "likes": 6,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 7.894736842105263
+        }
+      ],
+      "observedViews": 76,
+      "viewsKnown": 1,
+      "observedLikes": 6,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    },
+    "rhymemosaic": {
+      "term": "RhymeMosaic",
+      "slug": "rhymemosaic",
+      "posts": [
+        {
+          "postId": "18132493054797251",
+          "publishedRaw": "20261115011647",
+          "url": "https://www.threads.com/@idunnopoetry/post/DfvlI2hAajV",
+          "views": 11,
+          "likes": 1,
+          "replies": null,
+          "reposts": null,
+          "quotes": null,
+          "shares": null,
+          "engagement": 9.090909090909092
+        }
+      ],
+      "observedViews": 11,
+      "viewsKnown": 1,
+      "observedLikes": 1,
+      "likesKnown": 1,
+      "observedReplies": 0,
+      "repliesKnown": 0,
+      "observedReposts": 0,
+      "repostsKnown": 0,
+      "observedQuotes": 0,
+      "quotesKnown": 0,
+      "observedShares": 0,
+      "sharesKnown": 0
+    }
+  }
+}
