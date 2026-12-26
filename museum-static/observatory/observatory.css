@@ -488,3 +488,16 @@
     .detail-intro::after { content:'This record documents available evidence; it does not establish absolute originality or legal priority.';display:block;font:8pt var(--sans);margin-top:16pt; }
   }
 }
+
+
+/* Threads lexical resonance signals */
+.threads-signal{display:flex;flex-wrap:wrap;gap:.35rem .65rem;align-items:center;margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:.75rem;color:var(--muted,#777)}
+.threads-signal strong{color:var(--ink,inherit);font-weight:600}
+.threads-performance{margin-top:1.25rem}
+.threads-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.threads-metric-grid>div{padding:.8rem;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:.6rem;display:grid;gap:.2rem}
+.threads-metric-grid strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.threads-metric-grid span,.threads-post-list span{font-size:.75rem;color:var(--muted,#777)}
+.threads-post-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem}
+.threads-post-list li{display:grid;gap:.2rem;padding:.75rem 0;border-top:1px solid var(--line,rgba(128,128,128,.2))}
+@media(min-width:640px){.threads-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
