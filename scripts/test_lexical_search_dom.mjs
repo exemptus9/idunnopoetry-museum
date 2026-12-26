@@ -320,10 +320,15 @@ window=install(new JSDOM(fs.readFileSync(new URL('index.html',site),'utf8'),{url
 const archiveFallback=document.querySelector('#site-lookup input[type="search"]');
 archiveFallback.value=target.headword;
 archiveFallback.focus();
-let startupFetches=0, releaseStartup;
+let startupFetches=0, performanceFetches=0, releaseStartup;
 globalThis.fetch=async url=>{
+  const requested=new URL(url,location.href).href;
+  if(requested===`${base}threads-performance.json`){
+    performanceFetches++;
+    return new Response(JSON.stringify({schemaVersion:1,terms:{},coverage:{matchedPosts:0,matchedHeadwords:0},methodology:{}}),{status:200,headers:{'content-type':'application/json'}});
+  }
   startupFetches++;
-  assert.equal(new URL(url,location.href).href,`${base}public.json`);
+  assert.equal(requested,`${base}public.json`);
   return new Promise(resolve=>{releaseStartup=()=>resolve(new Response(JSON.stringify(raw),{status:200,headers:{'content-type':'application/json'}}));});
 };
 await import(new URL('../museum-static/observatory/app.js?archive-startup-regression',import.meta.url));
@@ -334,7 +339,8 @@ assert.equal(document.activeElement,startupInput,'Direct archive startup preserv
 assert.equal(new URLSearchParams(location.search).get('q'),target.headword,'The initial archive URL adopts the already-typed query.');
 assert.equal(location.hash,'#archive');
 releaseStartup();await tick();await tick();
-assert.equal(startupFetches,1);
+assert.equal(startupFetches,1,'Direct archive startup fetches the public catalog once.');
+assert.equal(performanceFetches,1,'Optional Threads performance loads once without interfering with the catalog request.');
 assert.equal(document.querySelector('[data-search-input]'),startupInput);
 assert.equal(startupInput.value,target.headword);
 assert.equal(document.activeElement,startupInput);
