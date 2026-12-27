@@ -133,3 +133,62 @@ A November 12 audit excerpt in the private creative-file audit reports the follo
 - The Autolexia pronunciation/context lexicon contains 28 terms and project/name forms. It is a speech-recognition vocabulary resource, not a list of 28 confirmed new coinages. Its aliases are hearing/search aids only, not approved spellings or pronunciations.
 
 These findings identify concrete source leads and reconciliation risks. They do not prove that the 559 backlog records are the entire private archive, nor that the 43 candidate forms are all distinct new lexical entries.
+
+
+## Full November 4 candidate-form register (43)
+
+The private working index contains these 43 candidate forms. Preserve spelling and capitalization; this is an intake inventory, not a claim that all are standalone dictionary words, unique coinages, or approved entries.
+
+1. cortexual
+2. lexearching
+3. lexploration
+4. lexiquiry
+5. vibrato bravado
+6. Sobrato
+7. Exocryptic
+8. Goddian
+9. explivolution
+10. hierarchical conscription
+11. The straw that strengthens camel backs
+12. Leeri justu
+13. Theeume brada hada
+14. Braingina
+15. Mattern
+16. Altar Ego
+17. Trevassitating
+18. Suprenemycin
+19. Spectratism
+20. Sublexical Cut-Up
+21. OneWhere
+22. Supposis
+23. Patternality
+24. Randomnity
+25. When you reflect, I respect.
+26. Open season on flying monkeys
+27. They do what they do because they are
+28. abracadabra refabric reality
+29. Cops are occult
+30. English is just kinglish without the k.
+31. Nearly Irish na snap
+32. Mili e resnaresnap
+33. Lock in within.
+34. Eloexa
+35. eloette
+36. Aquiancy
+37. Camelbirding
+38. Lexignition
+39. Lexideus
+40. Glossolexia
+41. Viscryptic
+42. Viscrypt
+43. karonkyronk
+
+### Specific witness recovered
+
+For karonkyronk, the private consolidation preserves this exact author-authored conversational wording:
+
+> Instead of a coinkydink, what about a karonkyronk?
+
+The recorded source timestamp is November 1, 2026, 19:30:29 UTC. This establishes an attested occurrence in that conversation, not necessarily first coinage. The comparison with coinkydink is explicit; no settled definition or pronunciation was retrieved. Keep the lowercase spelling.
+
+The source index must retain witness-f267c3f04fc1bfce31f8 and connect it to the candidate without converting the timestamp into an unsupported origin date.
