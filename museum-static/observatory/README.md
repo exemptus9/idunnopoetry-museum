@@ -51,13 +51,25 @@ accepted. Optional `analysis.kind: "ai_hypothesis"` displays a collapsible
 formation/interpretation/distinction proposal separate from the definition,
 with explicit limitations and a need for author review.
 
-The public snapshot checked on 28 October 2026 has 203 records: 191 Forge,
-12 Lexicon, and zero Canon. Its definition statuses comprise 81 conversation
-recoveries, 42 working definitions, 55 awaiting definition, 12 author-supplied
-definitions, and 13 inferred definitions. The live home page displayed 148
-working definitions and 55 candidates awaiting definition. These are catalog
-counts, not proof of originality or author approval. The public snapshot is not
-a backup of private editorial records.
+The 28 October 2026 public snapshot had 203 records; it is retained here
+as a historical checkpoint, not the current count. The checked-in snapshot
+audited for the 26 December 2026 Definition Studio work contains **225 public
+records**: 213 Forge, 12 Lexicon, and zero Canon. It contains 158 entries with
+developed definition wording and 67 awaiting definition. Definition statuses
+are 13 author-supplied, 81 conversation-recovered, 13 inferred, 51 working,
+and 67 awaiting definition. The separate definition-basis labels are 13
+author-supplied, 84 conversation-recovered, 50 archive-recovered, 13 inferred,
+and 65 unknown. The snapshot also contains 335 definition versions, 33 public
+relations, and 305 public history events. Review state is 145 open and 80
+resolved. Fourteen records are classified as AI suggestions; that is not the
+same measure as the 80 entries carrying a separate AI-hypothesis analysis.
+
+These are source-snapshot counts, not proof of originality, authorship, source
+completeness, or author approval. The 305-event ledger is public editorial
+history, not the private Word Archive event store. The public snapshot is not a
+backup of private editorial records. The October 28 figures and the earlier
+132-record reconciliation below remain historical checkpoints and must not be
+presented as the current catalog.
 
 An earlier reconciliation snapshot had 132 records: 120 Forge, 12 Lexicon,
 and zero Canon. The following figures describe that earlier snapshot, not the
