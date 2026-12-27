@@ -93,8 +93,8 @@ Unrecovered source timestamps remain unknown.
 
 ## Routes and behavior
 
-- `#home`, `#archive`, `#constellation`, `#evolution`, `#laboratory`, `#methodology`,
-  `#author`, and `#review`
+- `#home`, `#archive`, `#constellation`, `#evolution`, `#laboratory`, `#focus`,
+  `#methodology`, `#author`, and `#review`
 - `?term=<slug>` opens the approved public entry; private or absent identifiers
   produce the same unavailable state. Generated `word/<slug>/` pages provide
   static canonical entry URLs.
@@ -255,3 +255,21 @@ Open `origin-studio.html` from the Observatory's More navigation. This is a **lo
 - No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
 - A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
 - The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
+
+
+## Focus Mode and personal progress
+
+Open **Focus Mode** from the main navigation. It presents one public entry at a time, with queues for missing definitions, source questions, authorship questions, and inferred meanings. Available public evidence can be inspected before marking an item reviewed or returning it later.
+
+Focus Mode is deliberately a personal workflow aid, not a second editorial database:
+- Reviewed/deferred decisions are stored only in this browser's local storage.
+- "Reviewed" means inspected in this interface; it does not resolve an editorial flag, verify a source, accept a definition, or publish a change.
+- No private notes, conversation excerpts, or audio are captured.
+- Canon records may appear in a research queue where the public snapshot is incomplete, but the route offers no Canon mutation or bulk action.
+- Local progress can be reset without changing lexical records. Browser storage clearing also clears this progress.
+
+The counters are descriptive, not a productivity score. A streak counts consecutive local calendar days with at least one reviewed entry; no reminders, rankings, or pressure mechanics are used.
+
+## Focus Mode verification
+
+The lexical CI runs `node --test scripts/test_focus_mode.mjs` against synthetic records to verify queue selection, idempotent local decisions, and calendar-day progress. This does not replace browser/device accessibility and storage-permission testing.
