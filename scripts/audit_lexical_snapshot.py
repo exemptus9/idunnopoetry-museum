@@ -96,13 +96,20 @@ def audit(public_path=DEFAULT_PUBLIC, history_path=DEFAULT_HISTORY):
         if values:
             errors.append({"check": name, "values": values})
 
+    def source_label(value):
+        resolved = Path(value).resolve()
+        try:
+            return resolved.relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return resolved.name
+
     result = {
         "schemaVersion": 1,
         "auditType": "read_only_public_snapshot_inventory",
         "sources": {
-            "publicSnapshot": str(Path(public_path).relative_to(ROOT)),
+            "publicSnapshot": source_label(public_path),
             "publicSnapshotSha256": public_hash,
-            "publicHistory": str(Path(history_path).relative_to(ROOT)),
+            "publicHistory": source_label(history_path),
             "publicHistorySha256": history_hash,
         },
         "counts": {
