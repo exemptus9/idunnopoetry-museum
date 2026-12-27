@@ -45,9 +45,9 @@ test('the complete origin prompt keeps the transcript as an explicit quoted sour
 test('browser discard waits for MediaRecorder stop before clearing the active recording',async()=>{
  const {readFileSync}=await import('node:fs');
  const source=readFileSync(new URL('../museum-static/observatory/origin-studio.js',import.meta.url),'utf8');
- assert.match(source,/discardRequested=true;\\s*recorder\\.stop\\(\\);\\s*return;/);
- assert.match(source,/if\\(discardRequested\\)\\s*\\{[\\s\\S]*?recordingBlob=null[\\s\\S]*?audio\\.removeAttribute\\('src'\\)/);
- assert.match(source,/download\\.removeAttribute\\('href'\\)/);
+ assert.match(source,/discardRequested=true;\s*recorder\.stop\(\);\s*return;/);
+ assert.match(source,/if\(discardRequested\)\s*\{[\s\S]*?recordingBlob=null[\s\S]*?audio\.removeAttribute\('src'\)/);
+ assert.match(source,/download\.removeAttribute\('href'\)/);
 });
 
 test('local draft is opt-in, versioned, and excludes microphone audio',()=>{
@@ -78,10 +78,10 @@ test('origin studio exposes explicit local save, restore and delete controls wit
  const html=readFileSync(new URL('../museum-static/observatory/origin-studio.html',import.meta.url),'utf8');
  const source=readFileSync(new URL('../museum-static/observatory/origin-studio.js',import.meta.url),'utf8');
  for(const id of ['save-local-draft','restore-local-draft','delete-local-draft']) assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(source,/localStorage\\.setItem\\(localDraftKey/);
- assert.match(source,/localStorage\\.removeItem\\(localDraftKey/);
- assert.match(source,/window\\.confirm\\(/);
- assert.doesNotMatch(source,/addEventListener\\('input',[\\s\\S]{0,250}localStorage\\.setItem/);
+ assert.match(source,/localStorage\.setItem\(localDraftKey/);
+ assert.match(source,/localStorage\.removeItem\(localDraftKey/);
+ assert.match(source,/window\.confirm\(/);
+ assert.doesNotMatch(source,/addEventListener\('input',[\s\S]{0,250}localStorage\.setItem/);
 });
 
 test('story package explicitly records that audio is separate and AI output remains unapproved',()=>{
