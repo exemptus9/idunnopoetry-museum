@@ -1,0 +1,120 @@
+# Lexical Provenance Research Protocol
+
+**Status:** research and editorial protocol.
+**Scope:** public Observatory corpus, private lexical registries, Word Archive materials, conversation archives, poetry and publication witnesses.
+**Authority rule:** public status, authorship, and originality are not inferred from AI analysis.
+
+## Research objective
+
+Recover the best-supported history of each lexical record: when and where the form appears, what the author said it meant, how the spelling and concept changed, what assistant suggestions contributed, and which details remain uncertain.
+
+The task is not to manufacture a complete origin story for every entry. An honest unknown is better than a plausible fiction.
+
+## Source census
+
+Search and reconcile these source families separately:
+
+1. Current public Observatory snapshot and its version/history/relation arrays.
+2. Private lexical consolidation JSON and Markdown, including candidate forms and source witnesses.
+3. Older lexical registries and editorial workbooks.
+4. Living Literary Atlas records and lexical-context links.
+5. Word Archive database records, events, attachments, and source references.
+6. Original ChatGPT conversations and available conversation exports.
+7. RhymeMosaic canonical poems, drafts, and metadata.
+8. Threads posts and other social publications.
+9. External publications and independently observed uses.
+
+A search result or summary is a lead, not a primary source. Where possible, recover the original message, post, document, or recording.
+
+## Per-entry provenance record
+
+For each term, maintain:
+- stable lexical entry ID and all known spellings/variants;
+- earliest located occurrence, with source ID and timestamp precision;
+- earliest independently verified public occurrence;
+- verbatim author-authored source excerpts;
+- source type and retrievability;
+- conversational context sufficient to explain the idea;
+- assistant-originated alternatives, explicitly separated;
+- author acceptance, correction, rejection, or uncertainty;
+- definition/version history;
+- morphology and phonetic observations, labelled as analysis;
+- related entries and the evidence for each relation;
+- conflicting accounts and unresolved questions;
+- confidence by individual claim, not one vague confidence score for the whole entry.
+
+## Evidence classes
+
+- primary_author_source: original author utterance, manuscript, recording, or post.
+- author_corrected_transcript: author-reviewed transcription of an oral account; preserve its relation to the raw transcript/audio.
+- primary_publication: a dated public artifact authored or published by the user.
+- archive_recovery: a recovered archive record whose original context may be incomplete.
+- conversation_summary: a secondary summary; useful for locating a source, not a substitute for it.
+- assistant_suggestion: model-generated language or interpretation.
+- external_witness: independent external occurrence or citation.
+- editorial_inference: a reasoned but unconfirmed reconstruction.
+
+## Claim-level certainty
+
+Use:
+- directly_attested: the cited source explicitly says it.
+- supported_paraphrase: faithful summary of one or more cited statements.
+- corroborated: independently supported by multiple suitable sources.
+- plausible_inference: reasoned interpretation, not directly stated.
+- disputed: sources conflict.
+- unknown: evidence not located or insufficient.
+
+Dates must carry precision: exact_timestamp, date_only, month_only, year_only, or unknown. Never convert a conversation date into a coinage date unless the term is actually attested there.
+
+## Search and reconciliation method
+
+1. Normalize only for candidate matching; preserve the original surface form.
+2. Search exact spellings, capitalization variants, inflections, spacing, hyphenation, phonetic approximations, and known component morphemes.
+3. Search the distinctive definition wording and memorable phrases from the origin account.
+4. Search adjacent conversational context, not just the headword.
+5. Resolve candidate hits to original source IDs and timestamps.
+6. Deduplicate by underlying source, not by repeated copies or summaries.
+7. Compare all source versions; preserve contradictions.
+8. Link the source to the lexical record using stable IDs.
+9. Generate AI analysis only after evidence retrieval; cite its source segments.
+10. Queue unresolved records for author voice narration rather than filling gaps.
+
+## Candidate intake and deduplication
+
+The November 4 consolidation reports 43 additional candidate forms and ten additional source witnesses alongside 203 retained public records. These are not automatically 53 new public terms. Candidate phrases, project names, spelling variants, and existing entries must be classified and deduplicated before intake.
+
+The 204 private atlas lexemes and 166 context links are separate collections and may overlap with the public records and candidate intake. Never sum these counts as if they were disjoint.
+
+## Editorial safeguards
+
+- Never overwrite an author's exact text with an AI rewrite.
+- Never treat assistant-generated definitions as author-supplied.
+- Never promote an entry to Canon based on model confidence.
+- Keep source evidence, editorial interpretation, and public wording in separate fields.
+- Keep private conversation context private unless the author explicitly approves a public-safe excerpt.
+- Mark absent evidence as not_located, not does_not_exist.
+- Keep an audit trail for every accepted or rejected provenance claim.
+
+## Deliverables
+
+1. A complete deduplicated master inventory with stable IDs and crosswalks.
+2. A per-entry provenance coverage matrix.
+3. A source index linking entries to original evidence.
+4. A candidate intake queue with duplicates and classifications.
+5. A conflict register for competing spellings, meanings, and origin dates.
+6. An author narration queue for gaps best resolved from memory.
+7. A public-safe provenance projection containing only explicitly approved material.
+
+## Coverage metrics
+
+Report separately:
+- entries with a primary author source located;
+- entries with a recoverable original conversation;
+- entries with a verified first occurrence;
+- entries with only a summary or archive pointer;
+- entries with conflicting sources;
+- entries with no source located;
+- entries with author narration pending;
+- entries with a provenance summary explicitly approved for public display.
+
+Do not collapse these into one percentage that conceals the difference between source discovery and source quality.
