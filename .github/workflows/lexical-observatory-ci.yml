@@ -58,6 +58,15 @@ jobs:
         run: python scripts/render_project_brand_assets.py
       - name: Render and verify the Museum social preview
         run: python scripts/check_release.py --render-preview
+      - name: Audit the checked-in public lexical snapshot
+        run: |
+          python scripts/audit_lexical_snapshot.py --write-report | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload read-only lexical inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexical-snapshot-inventory
+          path: docs/LEXICAL_SNAPSHOT_INVENTORY.json
+          if-no-files-found: error
 
       - uses: actions/setup-node@v4
         with:
