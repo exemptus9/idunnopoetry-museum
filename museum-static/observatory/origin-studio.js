@@ -89,7 +89,7 @@ if (typeof document !== 'undefined') {
     const setState=state=>{
       start.hidden=state!=='idle'&&state!=='stopped';
       pause.hidden=state!=='recording';resume.hidden=state!=='paused';stop.hidden=state!=='recording'&&state!=='paused';
-      byId('record-discard').disabled=!recordingBlob&&chunks.length===0;
+      byId('record-discard').disabled=(state==='recording'||state==='paused')||(!recordingBlob&&chunks.length===0);
       if(state==='recording')announce('Recording. Audio remains in this browser tab; nothing is uploaded.');
       if(state==='paused')announce('Recording paused. Resume or finish when ready.');
       if(state==='stopped')announce('Recording finished. Play it back or download the audio file.');
