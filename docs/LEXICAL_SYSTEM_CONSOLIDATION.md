@@ -123,7 +123,7 @@ The Definition Studio is an owner-only workspace, not a public definition genera
 - safe export/import with stable IDs, schema validation, duplicate rejection, and no-overwrite defaults;
 - complete audit trail and reversible merge/restore tools.
 
-The Definition Studio PR #27 is a partial implementation, not a finished release. Its latest inspected run had one passing workflow and three failing workflows; those failures must be diagnosed and corrected before the PR is considered merge-ready.
+The Definition Studio work in PR #27 is a partial implementation, not a finished release. The current implementation is a **public-facing review/proposal desk** backed by an owner-authenticated GitHub workflow; it is not a private owner-only editorial console. It intentionally operates only on already-public catalog data and warns that review notes and classifications may become part of public Git history. The private owner-only Definition Studio described here remains a separate requirement for the Lovable Word Archive. As of 2026-12-27, all four repository CI workflows pass on the PR head, but the PR remains draft and unmerged. CI success does not complete the private console, corpus reconciliation, or production backend activation.
 
 ## 8. Security and privacy invariants
 
@@ -188,12 +188,12 @@ Never conflate page views with adoption, a social impression with independent us
 
 ## 11. Immediate blockers and next actions
 
-1. Diagnose the three failed CI workflows on Definition Studio PR #27. Do not merge while checks fail.
-2. Reconcile conflicting repository documentation: some documents describe the Word Archive backend as editorial authority, while others call the Museum repository the public catalog authority. This blueprint resolves the ambiguity by making the private Word Archive backend the single write authority and the Museum a generated public projection.
-3. Re-establish production Supabase/Lovable access and verify schema drift before applying any migration.
-4. Re-inventory the Word Archive records; prior reports of 35–39 records are historical, not a live count.
-5. Reconcile the 225-entry public snapshot and 67 definition gaps against private/archive material.
-6. Recover exact provenance for recent candidates before creating canonical rows. Do not infer definitions from headwords.
+1. Complete the private owner-only Definition Studio in the existing Lovable Word Archive; do not mistake the public Observatory review desk for a private editorial console.
+2. Re-establish production Supabase/Lovable database access and verify schema drift, role membership, RLS, grants, and backup/restore before any migration.
+3. Re-inventory the Word Archive records; prior reports of 35–39 records are historical, not a live count.
+4. Reconcile the public Observatory snapshot and historical definition versions against private/archive material using the stable-ID manifest template.
+5. Recover exact provenance for recent candidates before creating canonical rows. Do not infer definitions from headwords.
+6. Run the PR's four passing CI workflows against the latest commit after any subsequent code change; PR #27 remains draft and unmerged.
 7. Build a tested, one-way publication pipeline and only then retire duplicate write paths.
 
 ## 12. Non-goals
