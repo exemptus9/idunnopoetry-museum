@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e4">
+<title>Origin Story Studio · Lexical Observatory</title>
+<meta name="description" content="A local-first voice and transcript notebook for preserving the stories behind words.">
+<link rel="stylesheet" href="./origin-studio.css">
+</head>
+<body class="origin-studio">
+<main class="origin-shell">
+  <header class="origin-top"><a href="./">← Lexical Observatory</a><span class="origin-kicker">Private-by-design local draft</span></header>
+  <p class="origin-kicker">Oral history · lexical provenance</p>
+  <h1 class="origin-title">Tell it in <em>your words.</em></h1>
+  <p class="origin-lede">Narrate how a word, phrase, poem, project, or idea came to be. Preserve the source, then ask AI to organize what you actually said into useful summaries and a traceable origin account.</p>
+  <aside class="origin-privacy"><strong><span aria-hidden="true">●</span> Local-only prototype — no upload or cloud storage</strong>Microphone audio is recorded in this browser tab. Nothing is sent to a server by this page. Download the audio and story package before leaving; this prototype does not persist drafts across reloads or devices. AI analysis happens only when you deliberately copy the prompt into an AI conversation.</aside>
+  <form id="origin-form">
+    <section class="origin-panel" aria-labelledby="story-meta-heading">
+      <h2 id="story-meta-heading">What are we remembering?</h2>
+      <div class="origin-grid">
+        <label class="origin-field">Story title<input id="story-title" maxlength="180" placeholder="A name for this memory (optional)"></label>
+        <label class="origin-field">Word or subject<input id="story-subject" maxlength="180" placeholder="A word, phrase, project, poem…"></label>
+      </div>
+      <label class="origin-field">Private context notes<textarea id="story-notes" class="compact-area" maxlength="5000" placeholder="Optional: what should the analysis pay attention to?"></textarea></label>
+    </section>
+    <section class="origin-panel" aria-labelledby="record-heading">
+      <h2 id="record-heading">Tell the story aloud</h2>
+      <p>Recording starts only after you press Record and grant microphone permission. Pause whenever you need to think. You can also use your phone keyboard’s voice typing in the transcript field below.</p>
+      <div class="origin-record-state"><span class="origin-clock" id="record-timer" aria-label="Recording duration">00:00:00</span><span class="origin-status" id="record-status" role="status" aria-live="polite">Ready. Microphone access is requested only when you press Record.</span></div>
+      <div class="origin-actions">
+        <button class="origin-button" id="record-start" type="button">● Record</button>
+        <button class="origin-button secondary" id="record-pause" type="button" hidden>Pause</button>
+        <button class="origin-button secondary" id="record-resume" type="button" hidden>Resume</button>
+        <button class="origin-button secondary" id="record-stop" type="button" hidden>Finish recording</button>
+        <button class="origin-button secondary" id="record-discard" type="button" disabled>Discard recording</button>
+      </div>
+      <audio id="recording-playback" controls hidden style="width:100%;margin-top:1rem"></audio>
+      <div class="origin-actions"><a class="origin-button secondary" id="recording-download" hidden>Download audio recording</a></div>
+    </section>
+    <section class="origin-panel" aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Preserve the words</h2>
+      <p>Paste a transcript from a transcription service, or use voice typing. Keep hesitations, corrections, coined spellings, and uncertainty where they matter. This field is your source text; AI output is kept separately.</p>
+      <label class="origin-field">Author transcript<textarea id="story-transcript" required placeholder="Start speaking, or type/paste the transcript here…"></textarea></label>
+      <label class="origin-field">Analysis emphasis<select id="analysis-mode"><option value="complete">Complete origin analysis</option><option value="capsule">Concise summaries first</option><option value="timeline">Chronology and development</option><option value="formation">Word formation and semantics</option></select></label>
+      <div class="origin-actions"><button class="origin-button" id="generate-prompt" type="button">Prepare AI summaries</button></div>
+      <div id="prompt-panel" hidden>
+        <label class="origin-field">Analysis prompt<textarea id="analysis-prompt" class="origin-output" readonly></textarea></label>
+        <button class="origin-button secondary" id="copy-prompt" type="button">Copy prompt</button>
+      </div>
+    </section>
+    <section class="origin-panel" aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading">Bring the analysis back</h2>
+      <p>Paste the AI response here after reviewing it. It remains explicitly unreviewed until you decide what to accept. The original transcript is never replaced.</p>
+      <label class="origin-field">AI-generated summaries and analysis<textarea id="ai-analysis" class="origin-field" placeholder="Paste the AI response here. This remains a separate, unapproved layer."></textarea></label>
+      <div class="origin-actions"><button class="origin-button" id="download-package" type="button">Download story package (JSON)</button></div>
+    </section>
+  </form>
+  <footer class="origin-foot">This is a local-first capture prototype, not the authenticated Origin Story backend. Audio and text are not synced, transcribed automatically, or submitted to the Observatory. Keep separate backups of both downloads.</footer>
+</main>
+<script type="module" src="./origin-studio.js"></script>
+</body>
+</html>
