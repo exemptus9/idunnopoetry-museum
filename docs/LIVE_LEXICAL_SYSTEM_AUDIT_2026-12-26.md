@@ -54,3 +54,25 @@ The documented recovery migration explicitly says it is prepared but not applied
 The SVG substitution fixed the missing local-file reference but exposed a stricter release invariant: `scripts/check_release.py` requires the versioned social preview PNG and validates its dimensions and provenance against the versioned SVG. The correct fix is to retain PNG as the public crawler target and generate it from the authoritative SVG during CI. The homepage metadata and test now target the PNG again, and both Museum backend and Seed Bank workflows run `python scripts/check_release.py --render-preview` before their source-only release checks. The renderer creates the version-matched 1200×630 PNG from the SVG and renders the brand assets.
 
 The latest CI rerun was triggered for commit `ca429560cc61d273ac86d1b3cf872912afdd6390`. Its four workflows were queued or in progress at the time this note was written; no green result is claimed until the run concludes.
+
+## CI verification update — 2026-12-27
+
+The corrected pipeline was rerun against commit `d59c8c86b52aa0c2d125b8e1ec3385718b37dd38`. All four required workflows completed successfully:
+
+| Workflow | Run ID | Result |
+| --- | ---: | --- |
+| Lexical Observatory security and behavior | 52030948770 | PASS |
+| Museum private backend security | 52030948870 | PASS |
+| Seed Bank checks | 52030948780 | PASS |
+| Universal writing canon | 52030948920 | PASS |
+
+Additional inspectable evidence from the successful run:
+- Lexical suite: 101 Python unit tests passed.
+- Lexical browser interaction tests completed without uncaught browser errors.
+- Lexical PostgreSQL smoke test completed successfully against the disposable CI PostgreSQL service.
+- Museum backend Python suite: 101 tests passed.
+- Seed Bank Python suite: 101 tests passed.
+- Universal Canon core: 59 checks passed; native browser suite: 40 checks passed.
+- Social-preview local-reference and required-destination metadata tests passed after the renderer was added to the Lexical workflow as well as the other relevant workflows.
+
+This is strong repository/CI validation, not production activation. The PostgreSQL services used by CI are disposable test databases. They do not verify the live Word Archive Supabase schema, production roles, current corpus row counts, Lovable build state, or deployment. PR #27 remains open and unmerged; no release was deployed.
