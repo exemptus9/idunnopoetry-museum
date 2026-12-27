@@ -7,6 +7,7 @@ export function buildAnalysisPrompt({title='',subject='',transcript='',notes='',
     timeline: 'Prioritize a chronology of the events and revisions explicitly described; preserve unknown and approximate dates.',
     formation: 'Prioritize the author-described formation, spelling, pronunciation, morphology, semantic intent, and distinctions from similar forms.'
   };
+  const selectedMode = Object.hasOwn(modes, mode) ? mode : 'complete';
   return [
     'You are an archival editor analyzing an author-supplied first-person narration for a private lexical provenance archive.',
     'SOURCE AUTHORITY RULES:',
@@ -33,7 +34,7 @@ export function buildAnalysisPrompt({title='',subject='',transcript='',notes='',
     '10. Claims requiring external corroboration.',
     '',
     'OUTPUT FORMAT: Use clear headings and a machine-readable JSON object at the end with keys origin_capsule, short_summary, narrative_summary, timeline, formation, semantic_development, related_entities, contradictions_or_revisions, open_questions, and claims_requiring_external_corroboration. Include source_excerpt and certainty for each claim where possible.',
-    'ANALYSIS EMPHASIS: ' + modes[mode] ,
+    'ANALYSIS EMPHASIS: ' + modes[selectedMode] ,
     '',
     'STORY METADATA:',
     'Title: ' + (title.trim() || 'Untitled origin story'),
@@ -59,12 +60,19 @@ export function buildStoryPackage({title='',subject='',transcript='',notes='',an
       transcriptKind: 'author_supplied_transcript_unverified',
       transcript: String(transcript || ''),
       notes: String(notes || ''),
-      recordingFile: recordingFile || null
+      recordingFile: recordingFile || null,
+      audioEmbedded: false,
+      audioHandling: recordingFile ? 'separate_download_required' : 'no_recording_attached'
     },
     aiAnalysis: {
       status: analysis.trim() ? 'author_supplied_ai_output_unreviewed' : 'not_generated_or_not_pasted',
-      mode,
+      mode: ['complete','capsule','timeline','formation'].includes(mode) ? mode : 'complete',
       content: String(analysis || '')
+    },
+    review: {
+      authorDecision: analysis.trim() ? 'pending' : 'not_applicable',
+      aiTextAcceptedAsAuthorMeaning: false,
+      reviewedAt: null
     },
     publication: {visibility: 'private_local_export', approved: false}
   };
