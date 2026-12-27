@@ -56,6 +56,8 @@ jobs:
         run: python scripts/build_lexical_publication.py --input museum-static/observatory/public.json --write
       - name: Render public project thumbnails before release checks
         run: python scripts/render_project_brand_assets.py
+      - name: Render and verify the Museum social preview
+        run: python scripts/check_release.py --render-preview
 
       - uses: actions/setup-node@v4
         with:
