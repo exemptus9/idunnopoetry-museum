@@ -82,14 +82,14 @@ if (typeof document !== 'undefined') {
     const start=byId('record-start'),pause=byId('record-pause'),resume=byId('record-resume'),stop=byId('record-stop');
     const status=byId('record-status'),timer=byId('record-timer'),audio=byId('recording-playback'),download=byId('recording-download');
     const transcript=byId('story-transcript'),promptOutput=byId('analysis-prompt'),analysis=byId('ai-analysis');
-    let recorder=null,stream=null,chunks=[],recordingBlob=null,recordingUrl=null,tick=null,startedAt=0,elapsedBeforePause=0;
+    let recorder=null,stream=null,chunks=[],recordingBlob=null,recordingUrl=null,tick=null,startedAt=0,elapsedBeforePause=0,discardRequested=false;
     const announce=message=>{status.textContent=message;};
     const elapsed=()=>elapsedBeforePause+(recorder?.state==='recording'?Date.now()-startedAt:0);
     const renderTime=()=>{const ms=elapsed(),s=Math.floor(ms/1000);timer.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');};
     const setState=state=>{
       start.hidden=state!=='idle'&&state!=='stopped';
       pause.hidden=state!=='recording';resume.hidden=state!=='paused';stop.hidden=state!=='recording'&&state!=='paused';
-      byId('record-discard').disabled=(state==='recording'||state==='paused')||(!recordingBlob&&chunks.length===0);
+      byId('record-discard').disabled=state==='idle'&&(!recordingBlob&&chunks.length===0);
       if(state==='recording')announce('Recording. Audio remains in this browser tab; nothing is uploaded.');
       if(state==='paused')announce('Recording paused. Resume or finish when ready.');
       if(state==='stopped')announce('Recording finished. Play it back or download the audio file.');
@@ -106,7 +106,7 @@ if (typeof document !== 'undefined') {
         recorder.addEventListener('dataavailable',event=>{if(event.data?.size)chunks.push(event.data);});
         recorder.addEventListener('error',event=>announce('Recording error: '+(event.error?.message||'The browser could not continue recording.')));
         recorder.addEventListener('stop',()=>{
-          recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+          if(discardRequested){discardRequested=false;chunks=[];recordingBlob=null;releaseStream();clearInterval(tick);elapsedBeforePause=0;renderTime();setState('idle');announce('Recording discarded. No audio file was saved.');return;}\n          recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
           if(recordingUrl)URL.revokeObjectURL(recordingUrl);
           recordingUrl=URL.createObjectURL(recordingBlob);audio.src=recordingUrl;audio.hidden=false;
           const ext=recordingBlob.type.includes('mp4')?'m4a':'webm';
