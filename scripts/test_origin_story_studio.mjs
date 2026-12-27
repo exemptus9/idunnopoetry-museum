@@ -29,3 +29,15 @@ test('filename normalization is bounded and safe',()=>{
  assert.equal(safeStoryFilename('!!!'),'origin-story');
  assert.ok(safeStoryFilename('a'.repeat(100)).length<=64);
 });
+
+test('filename normalization removes combining marks while preserving readable words',()=>{
+ assert.equal(safeStoryFilename('Cortéxual / Éloexa'),'cortexual-eloexa');
+ assert.equal(safeStoryFilename('   '),'origin-story');
+});
+test('the complete origin prompt keeps the transcript as an explicit quoted source boundary',()=>{
+ const transcript='First I called it X. No, wait: the earlier spelling was Y.';
+ const prompt=buildAnalysisPrompt({transcript,mode:'timeline'});
+ assert.ok(prompt.includes('<<<TRANSCRIPT\\n'+transcript+'\\nTRANSCRIPT>>>'));
+ assert.match(prompt,/author_uncertain|approximate|unknown/i);
+ assert.match(prompt,/ANALYSIS EMPHASIS/);
+});
