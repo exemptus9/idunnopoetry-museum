@@ -38,6 +38,6 @@ test('the complete origin prompt keeps the transcript as an explicit quoted sour
  const transcript='First I called it X. No, wait: the earlier spelling was Y.';
  const prompt=buildAnalysisPrompt({transcript,mode:'timeline'});
  assert.ok(prompt.includes('<<<TRANSCRIPT\n'+transcript+'\nTRANSCRIPT>>>'));
- assert.match(prompt,/author_uncertain|approximate|unknown/i);
+ assert.match(prompt,/approximate|unknown/i);
  assert.match(prompt,/ANALYSIS EMPHASIS/);
 });
