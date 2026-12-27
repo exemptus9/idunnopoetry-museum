@@ -197,3 +197,20 @@ This is a target schema, not a currently deployed API contract.
 - Treating a transcript as infallible.
 - Treating an author's memory as externally corroborated fact.
 - Rewriting the author's voice into generic polished prose without an original-preserving comparison.
+
+
+## Prototype implementation update · 2026-12-27
+
+The static local-first prototype now implements:
+- explicit microphone start, pause, resume, finish, playback, discard, and separate audio download;
+- author transcript entry or paste/voice-typing path;
+- prompt preparation with evidence-boundary and transcript-injection rules;
+- separate AI-analysis paste-back field;
+- explicit manual save, restore, and delete of a versioned text-only draft in browser localStorage;
+- JSON story-package export that preserves transcript and AI analysis as separate layers.
+
+The local draft controls are opt-in; there is no input-triggered autosave. The browser-local draft excludes audio. The audio recording must be downloaded separately. Browser localStorage is not encrypted and may be accessible to other users of the same browser profile or to same-origin scripts; this prototype is unsuitable for sensitive narration on shared/untrusted devices. Clearing site data or changing devices can remove the local draft. The JSON package export is the portable backup path, and the audio file remains separate.
+
+Story-package metadata now explicitly states that audio is not embedded, that a separate audio download is required when present, and that pasted AI analysis is pending review and not accepted as authorial meaning. Invalid analysis modes fall back to the complete prompt rather than producing an undefined instruction.
+
+This remains a **static local prototype**. It does not provide server-side transcription, private authenticated persistence, synchronized drafts, encrypted storage, segment-level transcript correction, resumable chunked uploads, or a private story inbox. It is not yet the full production Origin Story system described above.
