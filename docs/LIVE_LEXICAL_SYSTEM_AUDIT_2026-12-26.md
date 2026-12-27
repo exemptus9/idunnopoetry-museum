@@ -40,3 +40,17 @@ This is an evidence snapshot, not a declaration that the consolidation is comple
 - AI-generated definition text remains a proposal until explicitly reviewed and approved.
 - New lexical entries remain private until the author explicitly approves public release.
 - No automatic Lexicon/Canon promotion or public publication.
+
+## Additional source-of-truth correction
+
+The repository's own activation document identifies the intended existing Word Archive Supabase project as `qocuyqvjjcgazloahhvc` and the Lovable Word Archive project as `26a03cd5-5449-48a8-b166-04df08a8ff59`. This is the lexical backend target; it is distinct from the accessible Museum editorial Supabase project `csqhnfoxyioazxyvhufu`.
+
+A direct attempt to inspect the Word Archive Supabase project through the currently connected Supabase integration returned a permission-denied error. Therefore the previous audit's zero-row/zero-lexical-table observation applies ONLY to the Museum editorial project, not the Word Archive target. The Word Archive's live status, schema, migrations, roles, rows, backups, and current credentials remain unverified in this session. Do not infer that its corpus is empty or absent.
+
+The documented recovery migration explicitly says it is prepared but not applied. It expects the existing `public.terms`, `public.user_roles`, related witness/relation tables, and existing September 30 migrations. It must not be applied to the Museum project or to a newly provisioned database. The fixture is schema-only, contains no historical lexical records, and its SQL harness is destructive to its target database. Production activation requires restored access, schema-drift review, an independently verified backup/restore path, and a reviewed migration plan.
+
+## CI correction and rerun
+
+The SVG substitution fixed the missing local-file reference but exposed a stricter release invariant: `scripts/check_release.py` requires the versioned social preview PNG and validates its dimensions and provenance against the versioned SVG. The correct fix is to retain PNG as the public crawler target and generate it from the authoritative SVG during CI. The homepage metadata and test now target the PNG again, and both Museum backend and Seed Bank workflows run `python scripts/check_release.py --render-preview` before their source-only release checks. The renderer creates the version-matched 1200×630 PNG from the SVG and renders the brand assets.
+
+The latest CI rerun was triggered for commit `ca429560cc61d273ac86d1b3cf872912afdd6390`. Its four workflows were queued or in progress at the time this note was written; no green result is claimed until the run concludes.
