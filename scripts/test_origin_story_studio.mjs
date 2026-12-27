@@ -41,3 +41,11 @@ test('the complete origin prompt keeps the transcript as an explicit quoted sour
  assert.match(prompt,/approximate|unknown/i);
  assert.match(prompt,/ANALYSIS EMPHASIS/);
 });
+
+test('browser discard waits for MediaRecorder stop before clearing the active recording',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const source=readFileSync(new URL('../museum-static/observatory/origin-studio.js',import.meta.url),'utf8');
+ assert.match(source,/discardRequested=true;\\s*recorder\\.stop\\(\\);\\s*return;/);
+ assert.match(source,/if\\(discardRequested\\)\\s*\\{[\\s\\S]*?recordingBlob=null[\\s\\S]*?audio\\.removeAttribute\\('src'\\)/);
+ assert.match(source,/download\\.removeAttribute\\('href'\\)/);
+});
