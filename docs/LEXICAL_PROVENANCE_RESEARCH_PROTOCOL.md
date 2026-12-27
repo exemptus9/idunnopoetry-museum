@@ -192,3 +192,37 @@ For karonkyronk, the private consolidation preserves this exact author-authored 
 The recorded source timestamp is November 1, 2026, 19:30:29 UTC. This establishes an attested occurrence in that conversation, not necessarily first coinage. The comparison with coinkydink is explicit; no settled definition or pronunciation was retrieved. Keep the lowercase spelling.
 
 The source index must retain witness-f267c3f04fc1bfce31f8 and connect it to the candidate without converting the timestamp into an unsupported origin date.
+
+
+## Historical notebook and poem-corpus expansion · December 27, 2026
+
+Two further reconciliation artifacts were added:
+
+- `docs/LEXICAL_ARCHIVE_RECONCILIATION_2026-12-27.csv` — 14 records covering glossary entries, recovered definitions, poem-embedded wordplay, and the Lexicision title lineage.
+- `docs/LEXICAL_NOTEBOOK_WITNESSES_2026-12-27.csv` — 16 records indexing dated Samsung-note witnesses and earlier lexical forms.
+
+### High-value historical findings
+
+- 2025-04-24: `Nor-malady of normality` appears as an exact note phrase. Keep the dictionary definition empty until the original note context and author intent are reviewed.
+- 2025-04-25: `GLOSOLALIEN` is an earlier spelling witness related in the archive to `glossolalien`; preserve the variant and spelling chronology.
+- 2025-09-06: `SOULutions` has multiple poem/work witnesses. The soul + solutions / sole pun is described in later conversation, but the current standalone dictionary gloss is explicitly an AI interpretation, not a recovered author definition.
+- 2026-04-27: `Concendance`, `AwakenGnosis`, `Spiritosis`, and `Syncrotosis` occur together in one note block; `propioceptions` follows. Their exact forms are attested, but meanings remain open.
+- 2026-04-29: `Proxintimacy` occurs after a four-line stanza ending “For Cummings for truth.” A proximity + intimacy reading is plausible but not established.
+- 2026-05-18: `Synchronist` has an audio-review witness in which an ASR mishearing was corrected against the recording. Preserve raw ASR alternatives alongside the corrected phrase.
+- 2026-06-16: the assimilation report identifies `Circuitous Surreptitiousness` as a known user coinage and `Questalien` as defined in source. The latter's working definition is also supported by a notebook.
+- 2026-08-27: `Occipitalization` has an exact creative definition in a note: “the migration of the visible world into the architecture of the mind.” Keep this creative reinterpretation separate from the established medical use of the same form.
+- 2026-09-02: `dim-mentions` and `preconceived precotions` are embedded in an exact poem/post witness. They belong in the literary-occurrence layer even if not promoted as standalone dictionary entries.
+
+### New distinction: lexical headwords versus lexical events
+
+The topic ledger and poem corpus contain many valuable language events that should not be forced into the headword registry. Examples include `gatekeeping → gape-peaking`, `dim-mentions`, `preconceived precotions`, and the title progression `This Word Surgery Is Hurting Me → Lexicision`. Store these as source-linked occurrences or transformation events, with a link to a headword only when justified.
+
+### Next retrieval priorities
+
+1. Inspect the original Samsung note PDFs for exact page/block context for Nor-malady, GLOSOLALIEN, DigNified, SOULutions, and the April 27 cluster.
+2. Search earlier notebooks and the full recovered-notes compilation for lexical forms preceding the currently known 2025–2026 timeline.
+3. Reconcile all Wordnik and Forge Lexicon headwords against the 225-entry snapshot and current canonical IDs; do not equate a glossary list with unique, public, or author-origin entries.
+4. Add a lexical-occurrence model for poems, titles, fragments, and transformations.
+5. Recover primary conversation transcripts behind all conversation-summary-only records.
+
+All additions remain research artifacts. No public dictionary count, Canon status, or definition was changed by this pass.
