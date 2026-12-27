@@ -48,7 +48,8 @@ export function recordFocusDecision(state, termId, decision, date = new Date()) 
   target.push({id:termId,date:today(date)});
   return next;
 }
-export function mountFocusMode(container, catalog, storage = globalThis.localStorage, clock = () => new Date()) {
+function availableStorage() { try { return globalThis.localStorage; } catch { return null; } }
+export function mountFocusMode(container, catalog, storage = availableStorage(), clock = () => new Date()) {
   let state = safeRead(storage), mode = 'all', cursor = 0, showEvidence = false;
   const persist = () => { const ok=safeWrite(storage,state); const note=container.querySelector('#focus-storage-note'); if(note)note.textContent=ok?'Progress is saved on this device only.':'Local storage is unavailable; progress will not persist after this page closes.'; };
   const render = () => {
