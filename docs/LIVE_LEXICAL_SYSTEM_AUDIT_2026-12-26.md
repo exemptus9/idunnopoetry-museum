@@ -9,9 +9,8 @@ This is an evidence snapshot, not a declaration that the consolidation is comple
 - PR remains open and unmerged. No merge, deployment, public publication, or Canon promotion was performed.
 - The consolidation blueprint is in `docs/LEXICAL_SYSTEM_CONSOLIDATION.md`.
 - Three historical CI workflows failed for the same deterministic reason: `museum-static/index.html` referenced `assets/idp-museum-og-v3.28.png`, which was absent. The repository contains `assets/idp-museum-og-v3.28.svg`.
-- The homepage social preview metadata now points to the existing v3.28 SVG, with the declared MIME type changed to `image/svg+xml`; the social metadata test's required asset path was updated to match.
-- Both edited files were read back from the PR branch after the change. New workflow runs were queued/in progress at the time of this audit; their final conclusions must be checked before declaring CI green.
-- This corrects the missing-file test failure, but it does not establish that every social platform renders SVG previews consistently. A crawler-compatible PNG rendition should be generated from the exact SVG source and committed if the supported platforms require PNG.
+- The homepage retains the crawler-compatible v3.28 PNG target. The PNG is generated from the versioned SVG by `scripts/check_release.py --render-preview`; the SVG remains the authoritative artwork source.
+- The renderer is invoked by all relevant workflows, including the Lexical Observatory workflow. This fixes the missing generated-asset failure without weakening the release validator.
 
 ## Confirmed Supabase state
 
@@ -25,12 +24,12 @@ This is an evidence snapshot, not a declaration that the consolidation is comple
 
 ## Still unverified / blocking
 
-1. Locate the actual Word Archive/lexical data source and establish its live schema and row counts. The connected Museum project is not it.
-2. Inventory the canonical public snapshot, historical Word Archive records, definition versions, and any independent editorial stores; calculate checksums and stable-ID crosswalks before import.
-3. Verify the PR's new CI run conclusions. The SVG preview correction may need a generated PNG for social-crawler compatibility.
-4. Review the six SECURITY DEFINER functions together with RLS policies and grants; confirm the owner/editor threat model and leaked-password protection setting.
-5. Confirm backups and restore procedure before any corpus import or schema migration.
-6. Complete the Definition Studio implementation, corpus reconciliation, read-only public projection, and owner-only publication path. The blueprint and existing PR are groundwork, not a completed product release.
+1. Obtain working production access to the Word Archive Supabase project and verify its schema, migrations, roles, row counts, and backups. The Museum editorial project is not the lexical corpus.
+2. Inventory the public snapshot, historical Word Archive records, definition versions, and independent editorial sources; calculate checksums and stable-ID crosswalks before import.
+3. Complete the private owner-only Definition Studio in Lovable. PR #27 currently adds a public review/proposal desk with GitHub owner-gated publication, not a private console.
+4. Review the Museum editorial backend SECURITY DEFINER functions with their RLS policies and grants; confirm the owner/editor threat model and leaked-password protection setting.
+5. Confirm a restorable backup and restore procedure before any corpus import or schema migration.
+6. Complete corpus reconciliation, the read-only public projection, and verified publication/withdrawal behavior.
 
 ## Preservation rules
 
@@ -76,3 +75,29 @@ Additional inspectable evidence from the successful run:
 - Social-preview local-reference and required-destination metadata tests passed after the renderer was added to the Lexical workflow as well as the other relevant workflows.
 
 This is strong repository/CI validation, not production activation. The PostgreSQL services used by CI are disposable test databases. They do not verify the live Word Archive Supabase schema, production roles, current corpus row counts, Lovable build state, or deployment. PR #27 remains open and unmerged; no release was deployed.
+
+
+## Definition Studio scope and security review — 2026-12-27
+
+The PR's static Observatory review desk is publicly reachable as part of the public site. Its own interface correctly warns that review notes, classifications, tags, and decisions may remain in public Git history. It does not load private Word Archive `raw_notes`, private source bodies, credentials, or a private editorial queue. It stages public-only JSON and sends it to an owner-authenticated GitHub workflow.
+
+The publication workflow was inspected:
+- It is `workflow_dispatch` only; no pull-request or external-event execution.
+- The job condition requires actor `exemptus9`, the exact repository, and `refs/heads/main`.
+- It checks out trusted latest `main`, validates the JSON through `scripts/lexical_editor.py`, and runs in the `github-pages` environment.
+- The `commit` input defaults to false; preview/validation is separate from commit/deploy.
+- Public-field allowlists reject private notes and unknown fields.
+- Stable identity, revision checks, exact per-term publication confirmations, batch count confirmation, Canon confirmation, and append-only public history are enforced by the editor.
+- CI tests cover owner/repository/event/ref enforcement, stale revisions, no-overwrite behavior, private-field rejection, history tampering, atomic batches, and Canon approval requirements.
+
+Important limitation: this is a public review desk with an authenticated GitHub publication boundary, **not** the requested private owner-only editorial workspace. Do not enter private notes, confidential source excerpts, unpublished drafts, or sensitive attribution context in this public desk. Those belong in the private Word Archive application after its authorization model is verified.
+
+## Latest PR validation
+
+Commit `9771328247f9ee6cb427010fcddf8cecb2af650b` has four completed successful check runs:
+- `canon-tests`
+- `backend-tests`
+- `lexical-tests`
+- `seedbank-tests`
+
+The PR remains open, draft, and unmerged. The successful checks validate the PR head in CI; they do not establish a production deployment or validate the inaccessible Word Archive database.
