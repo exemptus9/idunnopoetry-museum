@@ -54,9 +54,9 @@ class ThreadsPerformanceContractTests(unittest.TestCase):
                 self.assertTrue(all(isinstance(value, str) and value for value in ids))
                 self.assertEqual(len(ids), len(set(ids)))
                 for post in term["posts"]:
-                    self.assertRegex(post["publishedRaw"], r"^\\d{14}$")
+                    self.assertRegex(post["publishedRaw"], r"^\d{14}$")
                     datetime.strptime(post["publishedRaw"], "%Y%m%d%H%M%S")
-                    self.assertRegex(post["url"], r"^https://www\\.threads\\.com/@[^/]+/post/")
+                    self.assertRegex(post["url"], r"^https://www\.threads\.com/@[^/]+/post/")
                     for metric in METRICS:
                         value = post[metric]
                         self.assertTrue(value is None or (
