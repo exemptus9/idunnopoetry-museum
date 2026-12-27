@@ -106,7 +106,8 @@ if (typeof document !== 'undefined') {
         recorder.addEventListener('dataavailable',event=>{if(event.data?.size)chunks.push(event.data);});
         recorder.addEventListener('error',event=>announce('Recording error: '+(event.error?.message||'The browser could not continue recording.')));
         recorder.addEventListener('stop',()=>{
-          if(discardRequested){discardRequested=false;chunks=[];recordingBlob=null;releaseStream();clearInterval(tick);elapsedBeforePause=0;renderTime();setState('idle');announce('Recording discarded. No audio file was saved.');return;}\n          recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+          if(discardRequested){discardRequested=false;chunks=[];recordingBlob=null;releaseStream();clearInterval(tick);elapsedBeforePause=0;renderTime();setState('idle');announce('Recording discarded. No audio file was saved.');return;}
+          recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
           if(recordingUrl)URL.revokeObjectURL(recordingUrl);
           recordingUrl=URL.createObjectURL(recordingBlob);audio.src=recordingUrl;audio.hidden=false;
           const ext=recordingBlob.type.includes('mp4')?'m4a':'webm';
