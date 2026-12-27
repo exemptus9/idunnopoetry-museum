@@ -79,5 +79,7 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Actual public application interactions
         run: node scripts/test_lexical_dom.mjs
+      - name: Origin Story Studio prompt and export contracts
+        run: node --test scripts/test_origin_story_studio.mjs
       - name: Lexical migration and anonymous/admin role matrix
         run: psql -v ON_ERROR_STOP=1 -f scripts/test_lexical_backend.sql
