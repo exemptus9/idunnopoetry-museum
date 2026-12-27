@@ -118,3 +118,18 @@ Report separately:
 - entries with a provenance summary explicitly approved for public display.
 
 Do not collapse these into one percentage that conceals the difference between source discovery and source quality.
+
+
+## Newly recovered source-census findings · December 26–27, 2026
+
+A November 12 audit excerpt in the private creative-file audit reports the following bounded findings:
+
+- The November 4 consolidation contains 203 retained public terms and 43 separate candidate forms. The companion intake includes words, phrases, and sound experiments.
+- Across 559 private backlog records, all 43 candidate forms had an exact title match. This proves spelling/title coverage only; it does not establish full source context, authorship, date, definition, or acceptance.
+- The audited public register later contains 225 terms and 335 definition-version records, including 22 added Forge entries. The audit lists these added headwords in register order: Aquiancy; Camelbirding; Cortexual; eloette; Eloexa; Exocryptic; explivolution; Foremeaning; Glossolexia; Goddian; hierarchical conscription; karonkyronk; lexearching; Lexideus; Lexignition; lexiquiry; lexploration; Sobrato; The straw that strengthens camel backs; vibrato bravado; Viscrypt; Viscryptic.
+- Twenty of those 22 additions had exact backlog-title matches. Cortexual matched the lower-case candidate cortexual apart from capitalization. Foremeaning had no exact title or text mention in the 559-item backlog at the time of that audit; its proposed personal sense was marked inferred and required author and attribution review.
+- The Cortexual record has a specific attribution discrepancy: the public Forge revision marks its definition author-supplied and still carries attribution review, while the November 4 private intake calls its wording an editorial proposal and records a different second-sense formulation. Preserve both accounts pending original-source review.
+- Exocryptic and Viscryptic must remain separate candidates until the original author choice is recovered; an audit note reports a preference for Exocryptic in an earlier comparison but explicitly calls for checking the original choice.
+- The Autolexia pronunciation/context lexicon contains 28 terms and project/name forms. It is a speech-recognition vocabulary resource, not a list of 28 confirmed new coinages. Its aliases are hearing/search aids only, not approved spellings or pronunciations.
+
+These findings identify concrete source leads and reconciliation risks. They do not prove that the 559 backlog records are the entire private archive, nor that the 43 candidate forms are all distinct new lexical entries.
