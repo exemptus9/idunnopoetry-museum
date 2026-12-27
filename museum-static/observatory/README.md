@@ -224,3 +224,8 @@ The dashboard and importer do not claim a numerical probability of correctness. 
 ## Read-only public snapshot integrity audit
 
 The repository CI runs `python scripts/audit_lexical_snapshot.py` against the checked-in `public.json` and `history.json`. It checks stable identity uniqueness, relation/version references, public visibility, and obvious private-field leakage; it reports exact source SHA-256 hashes and coverage counts. It never reads the private Word Archive backend and never edits public data. The JSON report is uploaded as the `lexical-snapshot-inventory` workflow artifact. This is a structural audit, not proof of authorship or database parity.
+
+## Provenance research and voice-origin workflow
+
+- [Origin Story Studio specification](../../docs/ORIGIN_STORY_STUDIO_SPEC.md): private voice narration, transcript preservation, AI summaries with source anchors, editorial approval, and privacy boundaries.
+- [Lexical Provenance Research Protocol](../../docs/LEXICAL_PROVENANCE_RESEARCH_PROTOCOL.md): source census, claim-level evidence, date precision, candidate reconciliation, and per-entry coverage metrics.
