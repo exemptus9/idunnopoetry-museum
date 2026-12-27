@@ -71,7 +71,7 @@ export function buildStoryPackage({title='',subject='',transcript='',notes='',an
 }
 
 export function safeStoryFilename(value='origin-story') {
-  const stem=String(value||'origin-story').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64);
+  const stem=String(value||'origin-story').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64);
   return stem || 'origin-story';
 }
 
