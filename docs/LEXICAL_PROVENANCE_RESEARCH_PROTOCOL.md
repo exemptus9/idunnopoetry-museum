@@ -226,3 +226,24 @@ The topic ledger and poem corpus contain many valuable language events that shou
 5. Recover primary conversation transcripts behind all conversation-summary-only records.
 
 All additions remain research artifacts. No public dictionary count, Canon status, or definition was changed by this pass.
+
+
+## Further note-level occurrence recovery · December 27, 2026
+
+Added `docs/LEXICAL_NOTE_OCCURRENCES_2026-12-27.csv` with 11 exact note-level occurrences and surrounding context.
+
+High-value recovered material:
+- `Nor-malady of normality` is now confirmed in the direct extracted Samsung Notes source text, not merely an assimilation-report index. The source metadata identifies the speaker as unknown; keep authorship unresolved.
+- The April 27 cluster is directly present in one note: `Concendance`, `AwakenGnosis`, `Spiritosis`, `Syncrotosis`, followed by `propioceptions`. No meanings are supplied; preserve exact spellings.
+- `Questalien` has a much richer direct note definition than its compact dictionary gloss: noun/adjective, “a being whose native habitat is the unanswered question,” with three enumerated senses—wandering outsider-seeker, question-shaped alien, cosmic pilgrim—and the phrase “a question wearing bones.” This is a high-value source-context expansion.
+- `Circuitous Surreptitiousness` has an isolated exact note occurrence on June 16, preceding the later definition history.
+- `happenstancially` appears in a sentence about a phone-message malfunction being “temporary and totally happenstancially” convenient. A happenstance/circumstantially blend is plausible, not confirmed.
+- `synchronistcally` appears in “synchronistcally and mathematically expressed.” Preserve this exact spelling separately from standard forms and from `Synchronist`.
+- `Spaghetti speak`, `The comorbity of cooperative closure`, and `Pitter patter rabbit patterns` are additional phrase-level specimens.
+- `Occipitalization` has a direct explicit note definition: “the migration of the visible world into the architecture of the mind.” Its creative sense must remain distinct from the established medical homonym.
+
+### Attribution caution
+
+The Samsung Notes import records some source containers with `speaker: unknown` and content attribution unverified. A user-owned notebook export is not, by itself, proof that every line was authored by the user. Keep source existence, speaker identity, authorial intent, and first-use priority as separate fields. Where attribution is unknown, do not promote the item as a confirmed user coinage.
+
+No public dictionary count or public content changed.
