@@ -247,3 +247,23 @@ High-value recovered material:
 The Samsung Notes import records some source containers with `speaker: unknown` and content attribution unverified. A user-owned notebook export is not, by itself, proof that every line was authored by the user. Keep source existence, speaker identity, authorial intent, and first-use priority as separate fields. Where attribution is unknown, do not promote the item as a confirmed user coinage.
 
 No public dictionary count or public content changed.
+
+
+## Source-specific witness recovery pass · December 27, 2026
+
+A targeted Library retrieval of the November 4 private consolidation recovered ten additional source-specific leads for the reconciliation register. They are appended as separate rows in `LEXICAL_ARCHIVE_RECONCILIATION_2026-12-27.csv`, without changing the public catalog or candidate dispositions:
+
+- Aquiancy — provisional definition text in a Threads witness.
+- Camelbirding — pronunciation and working definition in a Threads witness.
+- Lexignition — proposed neologism, phonetic notation and component proposal.
+- Lexideus — title-only witness; no definition inferred.
+- Glossolexia — exact poetic wording; no formal definition inferred.
+- Viscryptic / Viscrypt — one comparative witness asks which form is better; selection remains unresolved.
+- Eloexa / eloette — paired metaphorical usage in one witness.
+- Portmantrés — threefold portmanteau definition.
+- Demonoscopy — source-specific definition wording.
+- karonkyronk — recovered exact user question, “Instead of a coinkydink, what about a karonkyronk?”; complete original conversation and settled meaning remain unavailable.
+
+The Threads witness records include raw provider clock strings but no timezone. The register therefore preserves the raw clock as a source-reported timestamp with timezone unavailable; it is not silently converted to UTC or treated as composition/first-use time. Source URLs are locators, not proof that the current post body or metadata has been independently re-fetched in this pass.
+
+This is a bounded source-recovery increment, not full provenance completion. It does not establish all 43 candidates' primary sources, all 225 entries' conversational origins, or completeness of the private archives. The 43-candidate intake, 204 private Atlas lexemes, 166 context links, 559-record backlog and 225-entry public projection remain distinct collections with possible overlap. No candidate was promoted and no public dictionary content changed.
