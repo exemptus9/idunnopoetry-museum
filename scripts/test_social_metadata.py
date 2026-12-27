@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1] / "museum-static"
 BASE = "https://exemptus9.github.io/idunnopoetry-museum/"
 REQUIRED = {
-    "index.html": "assets/idp-museum-og-v3.28.svg",
+    "index.html": "assets/idp-museum-og-v3.28.png",
     "observatory/index.html": "observatory/social/observatory.png",
     "atlas/index.html": "assets/brand/atlas/share.png",
     "projects/index.html": "assets/brand/constellation/share.png",
