@@ -242,3 +242,16 @@ Open `origin-studio.html` from the Observatory's More navigation. This is a **lo
 - No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
 - A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
 - The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
+
+
+## Origin Story Studio prototype
+
+Open `origin-studio.html` from the Observatory's More navigation. This is a **local-first browser prototype**, not the authenticated private Origin Story backend.
+
+- Browser microphone capture uses `MediaRecorder` after an explicit user action; pause/resume/finish, playback, and separate audio download are supported where the browser permits.
+- If recording is unavailable, Android/desktop keyboard voice typing or a pasted transcript can be used.
+- The analysis prompt preserves the exact transcript and instructs the model to separate direct statements, paraphrases, hypotheses, unknown dates, contradictions, and open questions.
+- Paste the returned analysis into its separate field; download the structured `.origin-story.json` package. The audio recording is a separate download and must be kept separately.
+- No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
+- A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
+- The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
