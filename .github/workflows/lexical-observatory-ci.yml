@@ -83,5 +83,7 @@ jobs:
         run: node --test scripts/test_origin_story_studio.mjs
       - name: Focus Mode queue and progress contracts
         run: node --test scripts/test_focus_mode.mjs
+      - name: Public evidence coverage metric contracts
+        run: node --test scripts/test_evidence_coverage.mjs
       - name: Lexical migration and anonymous/admin role matrix
         run: psql -v ON_ERROR_STOP=1 -f scripts/test_lexical_backend.sql
