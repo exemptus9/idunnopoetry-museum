@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f1e4"><title>Private Origin Archive · Lexical Observatory</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./origin-studio.css"><link rel="stylesheet" href="./origin-archive.css"></head>
+<body class="origin-studio"><main class="origin-shell">
+<header class="origin-top"><a href="./">← Lexical Observatory</a><span class="origin-kicker">Authenticated private archive</span></header>
+<p class="origin-kicker">Oral history · provenance · memory</p><h1 class="origin-title">The stories <em>behind the words.</em></h1>
+<p class="origin-lede">A private workspace for preserving your origin stories, verbatim transcripts, AI summaries, and evidence connections. The raw account and AI interpretation remain separate.</p>
+<aside class="origin-privacy"><strong>Private by default</strong>Stories and transcripts are stored in the authenticated Supabase project. Audio is not uploaded by this version. AI analysis is generated only when you deliberately use the prompt; it is not sent automatically.</aside>
+<section class="origin-panel" id="auth-panel"><h2>Sign in</h2><p>Use the email already associated with your private Museum account. This sends a one-time sign-in link only after you press the button. New account creation is disabled.</p><label class="origin-field">Account email<input id="auth-email" type="email" autocomplete="email" required placeholder="Email address"></label><div class="origin-actions"><button class="origin-button" id="send-link" type="button">Send sign-in link</button><button class="origin-button secondary" id="refresh-session" type="button">Check sign-in status</button></div><p id="auth-status" class="origin-status" role="status" aria-live="polite">Not signed in.</p></section>
+<section class="origin-panel" id="workspace" hidden><div class="archive-toolbar"><div><h2>Your private story inbox</h2><p id="account-label" class="origin-status"></p></div><button class="origin-button secondary" id="sign-out" type="button">Sign out</button></div>
+<div class="origin-grid"><label class="origin-field">Story title<input id="story-title" maxlength="180" placeholder="Origin story title"></label><label class="origin-field">Word or subject<input id="story-subject" maxlength="180" placeholder="Lexical specimen or project"></label></div>
+<label class="origin-field">Private context notes<textarea id="story-notes" maxlength="10000" placeholder="Context, memories, uncertainty, related events…"></textarea></label>
+<div class="origin-actions"><button class="origin-button" id="create-story" type="button">Create private story</button><button class="origin-button secondary" id="refresh-stories" type="button">Refresh inbox</button></div>
+<div id="story-list" class="story-list" aria-live="polite"></div>
+<div id="story-editor" hidden>
+<hr><div class="archive-toolbar"><div><p class="origin-kicker">Selected story</p><h2 id="selected-title"></h2></div><button class="origin-button secondary" id="save-meta" type="button">Save title and notes</button></div>
+<label class="origin-field">Verbatim / corrected transcript<textarea id="transcript-text" maxlength="500000" placeholder="Paste a transcript or narrate using your device's voice typing. Preserve your wording."></textarea></label>
+<div class="origin-actions"><button class="origin-button" id="save-transcript" type="button">Save new transcript version</button><button class="origin-button secondary" id="copy-analysis-prompt" type="button">Copy AI analysis prompt</button></div>
+<p class="origin-status" id="transcript-status">Transcript versions are append-only; saving creates a new version.</p>
+<label class="origin-field">AI-generated summary / analysis<textarea id="analysis-text" maxlength="100000" placeholder="Paste the AI-generated response here. It remains a proposal until you accept it."></textarea></label>
+<div class="origin-actions"><button class="origin-button" id="save-analysis" type="button">Save AI analysis proposal</button><button class="origin-button secondary" id="accept-analysis" type="button">Accept selected proposal</button><button class="origin-button secondary" id="reject-analysis" type="button">Reject selected proposal</button></div>
+<div id="analysis-list" class="story-list"></div><div id="story-evidence" class="story-evidence"></div>
+<div class="origin-actions"><button class="origin-button secondary" id="export-story" type="button">Export source package (JSON)</button></div>
+</div></section><p id="global-status" class="origin-status" role="status" aria-live="polite"></p>
+<footer class="origin-foot">The private archive does not publish to the public Observatory. Audio upload, server transcription, automatic AI execution, encrypted application-level fields, and public-safe provenance approval are separate future increments. Do not use this for highly sensitive material until a dedicated security review and device acceptance test are complete.</footer>
+</main><script type="module" src="./origin-archive.js"></script></body></html>
