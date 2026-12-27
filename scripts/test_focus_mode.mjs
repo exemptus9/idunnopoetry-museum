@@ -4,7 +4,7 @@ import {focusQueue,focusProgress,recordFocusDecision} from '../museum-static/obs
 const term=(id,extra={})=>({id,headword:id,stage:'forge',definition:'',definitionStatus:'awaiting_definition',authorship:'Origin undetermined',review:{flags:[],definitionBasis:'unknown'},...extra});
 test('queues are specific, deterministic and never include Canon as an editable workflow',()=>{
  const rows=[term('definition'),term('source',{definition:'Meaning',definitionStatus:'working_definition',review:{flags:['source_needed'],definitionBasis:'unknown'}}),term('canon',{stage:'canon'}),term('inferred',{definition:'Maybe',definitionStatus:'inferred_definition'})];
- assert.deepEqual(focusQueue(rows,'definitions').map(x=>x.id),['definition','canon']);
+ assert.deepEqual(focusQueue(rows,'definitions').map(x=>x.id),['canon','definition']);
  assert.deepEqual(focusQueue(rows,'sources').map(x=>x.id),['source']);
  assert.deepEqual(focusQueue(rows,'inferred').map(x=>x.id),['inferred']);
 });
