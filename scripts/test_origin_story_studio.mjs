@@ -83,3 +83,18 @@ test('origin studio exposes explicit local save, restore and delete controls wit
  assert.match(source,/window\\.confirm\\(/);
  assert.doesNotMatch(source,/addEventListener\\('input',[\\s\\S]{0,250}localStorage\\.setItem/);
 });
+
+test('story package explicitly records that audio is separate and AI output remains unapproved',()=>{
+ const pack=buildStoryPackage({transcript:'Source',analysis:'Proposed summary',recordingFile:'story.webm'});
+ assert.equal(pack.source.audioEmbedded,false);
+ assert.equal(pack.source.audioHandling,'separate_download_required');
+ assert.equal(pack.review.authorDecision,'pending');
+ assert.equal(pack.review.aiTextAcceptedAsAuthorMeaning,false);
+ assert.equal(pack.publication.approved,false);
+});
+test('unknown analysis mode safely falls back to complete analysis',()=>{
+ const prompt=buildAnalysisPrompt({transcript:'My source.',mode:'unexpected-mode'});
+ assert.match(prompt,/Return all requested summary levels/);
+ const pack=buildStoryPackage({transcript:'My source.',mode:'unexpected-mode'});
+ assert.equal(pack.aiAnalysis.mode,'complete');
+});
