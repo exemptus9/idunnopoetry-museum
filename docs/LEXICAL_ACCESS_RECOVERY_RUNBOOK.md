@@ -111,3 +111,11 @@ The current work is in PR #29. Its four required workflows passed on the latest 
 ## Current safe state
 
 No production Word Archive migration, import, deletion, or publication was performed during this work. The connected Museum editorial project is not a substitute for the Word Archive. The source registers in the repository contain research leads and exact public witnesses where available; they are not a complete reconstruction of all original conversations.
+
+## F. Important correction about the candidate intake
+
+The 43-row candidate register is not 43 verified new coinages. It contains a mixture of proposed definitions, unclassified forms, phrases, vocal-language experiments, and candidates with no settled meaning. The November 4 consolidation explicitly marks the intake private, unapproved, and not eligible for automatic publication. The earlier reported exact-title matches against the 559-record backlog establish title-string presence only, not authorship, semantic equivalence, or earliest occurrence.
+
+A separate audit reports that the 22 later public additions overlap the intake but are not a one-to-one set: 20 exact backlog-title matches, one capitalization-only match (Cortexual/cortexual), and Foremeaning without an exact title/text match in the 559-item set. Cortexual also has divergent source wording and a proposed editorial definition in the private intake. Preserve both accounts and the conflict; do not collapse them by spelling.
+
+The public snapshot's 225 entries, the 203-entry November 4 consolidation, the 43 candidate forms, 204 Atlas lexemes, 166 Atlas context links (41 distinct lexeme IDs), 559 backlog items, and 10 source witnesses are different collections. Their counts must never be added or treated as unique-word totals without a stable-ID crosswalk.
