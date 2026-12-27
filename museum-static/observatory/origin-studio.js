@@ -70,6 +70,38 @@ export function buildStoryPackage({title='',subject='',transcript='',notes='',an
   };
 }
 
+export function buildLocalDraft({title='',subject='',notes='',transcript='',analysis='',mode='complete',savedAt=new Date().toISOString()}={}) {
+  return {
+    schema: 'lexical-observatory.origin-story.local-draft.v1',
+    savedAt,
+    fields: {
+      title: String(title ?? ''),
+      subject: String(subject ?? ''),
+      notes: String(notes ?? ''),
+      transcript: String(transcript ?? ''),
+      analysis: String(analysis ?? ''),
+      mode: ['complete','capsule','timeline','formation'].includes(mode) ? mode : 'complete'
+    },
+    audio: {included: false, instruction: 'Audio recordings are separate files and are not stored in this text draft.'}
+  };
+}
+
+export function parseLocalDraft(input) {
+  let draft;
+  try { draft = typeof input === 'string' ? JSON.parse(input) : input; }
+  catch { throw new Error('The saved draft is not valid JSON.'); }
+  if (!draft || draft.schema !== 'lexical-observatory.origin-story.local-draft.v1' || !draft.fields || typeof draft.fields !== 'object') {
+    throw new Error('This is not a supported Origin Story local draft.');
+  }
+  const fields = {};
+  for (const key of ['title','subject','notes','transcript','analysis']) {
+    if (typeof draft.fields[key] !== 'string') throw new Error('The saved draft is missing a valid ' + key + ' field.');
+    fields[key] = draft.fields[key];
+  }
+  fields.mode = ['complete','capsule','timeline','formation'].includes(draft.fields.mode) ? draft.fields.mode : 'complete';
+  return {savedAt: typeof draft.savedAt === 'string' ? draft.savedAt : null, fields};
+}
+
 export function safeStoryFilename(value='origin-story') {
   const stem=String(value||'origin-story').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64);
   return stem || 'origin-story';
@@ -82,6 +114,9 @@ if (typeof document !== 'undefined') {
     const start=byId('record-start'),pause=byId('record-pause'),resume=byId('record-resume'),stop=byId('record-stop');
     const status=byId('record-status'),timer=byId('record-timer'),audio=byId('recording-playback'),download=byId('recording-download');
     const transcript=byId('story-transcript'),promptOutput=byId('analysis-prompt'),analysis=byId('ai-analysis');
+    const localDraftKey='lexical-observatory.origin-story.local-draft.v1';
+    const localDraftStatus=byId('local-draft-status');
+    const announceLocal=message=>{if(localDraftStatus)localDraftStatus.textContent=message;};
     let recorder=null,stream=null,chunks=[],recordingBlob=null,recordingUrl=null,tick=null,startedAt=0,elapsedBeforePause=0,discardRequested=false;
     const announce=message=>{status.textContent=message;};
     const elapsed=()=>elapsedBeforePause+(recorder?.state==='recording'?Date.now()-startedAt:0);
@@ -136,6 +171,47 @@ if (typeof document !== 'undefined') {
       audio.removeAttribute('src');audio.hidden=true;download.removeAttribute('href');download.hidden=true;
       elapsedBeforePause=0;renderTime();setState('idle');
       announce('Recording discarded. No audio file was saved.');
+    });
+    byId('save-local-draft').addEventListener('click',()=>{
+      try{
+        const draft=buildLocalDraft({
+          title:byId('story-title').value,
+          subject:byId('story-subject').value,
+          notes:byId('story-notes').value,
+          transcript:transcript.value,
+          analysis:analysis.value,
+          mode:byId('analysis-mode').value
+        });
+        localStorage.setItem(localDraftKey,JSON.stringify(draft));
+        announceLocal('Text draft saved on this device at '+new Date(draft.savedAt).toLocaleString()+'. Audio is not included.');
+        announce('Local text draft saved. No upload occurred.');
+      }catch(error){announceLocal('Could not save in this browser: '+(error?.message||'Storage unavailable.'));announce('Local draft could not be saved.');}
+    });
+    byId('restore-local-draft').addEventListener('click',()=>{
+      try{
+        const raw=localStorage.getItem(localDraftKey);
+        if(!raw){announceLocal('No saved text draft was found in this browser.');return;}
+        const draft=parseLocalDraft(raw),f=draft.fields;
+        byId('story-title').value=f.title;
+        byId('story-subject').value=f.subject;
+        byId('story-notes').value=f.notes;
+        transcript.value=f.transcript;
+        analysis.value=f.analysis;
+        byId('analysis-mode').value=f.mode;
+        byId('prompt-panel').hidden=true;
+        promptOutput.value='';
+        announceLocal('Saved text draft restored'+(draft.savedAt?' (saved '+new Date(draft.savedAt).toLocaleString()+')':'')+'. Audio must be restored from its separate downloaded file.');
+        announce('Local text draft restored. The original transcript and AI analysis remain separate.');
+      }catch(error){announceLocal('Could not restore this draft: '+(error?.message||'Unknown error.'));}
+    });
+    byId('delete-local-draft').addEventListener('click',()=>{
+      try{
+        if(!localStorage.getItem(localDraftKey)){announceLocal('There is no saved text draft to delete.');return;}
+        if(!window.confirm('Delete the saved text draft from this browser? This cannot be undone.'))return;
+        localStorage.removeItem(localDraftKey);
+        announceLocal('Saved text draft deleted from this browser. Downloaded files are unaffected.');
+        announce('Local saved draft deleted.');
+      }catch(error){announceLocal('Could not delete the saved draft: '+(error?.message||'Storage unavailable.'));}
     });
     byId('generate-prompt').addEventListener('click',()=>{
       try{promptOutput.value=buildAnalysisPrompt({title:byId('story-title').value,subject:byId('story-subject').value,transcript:transcript.value,notes:byId('story-notes').value,mode:byId('analysis-mode').value});byId('prompt-panel').hidden=false;byId('copy-prompt').focus();announce('Analysis prompt prepared. Copy it into an AI conversation when you are ready.');}
