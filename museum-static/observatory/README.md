@@ -273,3 +273,10 @@ The counters are descriptive, not a productivity score. A streak counts consecut
 ## Focus Mode verification
 
 The lexical CI runs `node --test scripts/test_focus_mode.mjs` against synthetic records to verify queue selection, idempotent local decisions, and calendar-day progress. This does not replace browser/device accessibility and storage-permission testing.
+
+
+## Public evidence coverage dashboard
+
+Open **Evidence** from the main navigation to inspect definition maturity, public witness/corpus-reference coverage, earliest-appearance dates, provenance-summary presence, undetermined authorship, and source-review flags. Counts are calculated from the loaded approved public projection only. A missing public reference does not prove that no private or external source exists. Witness/corpus records are references, not necessarily independent primary sources. No originality score or AI confidence percentage is generated.
+
+The evidence dashboard is descriptive and read-only. Its synthetic contract tests run in the lexical CI workflow. It does not query private archives or the Word Archive database.
