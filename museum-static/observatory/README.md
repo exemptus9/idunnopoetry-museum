@@ -94,7 +94,7 @@ Unrecovered source timestamps remain unknown.
 ## Routes and behavior
 
 - `#home`, `#archive`, `#constellation`, `#evolution`, `#laboratory`, `#focus`,
-  `#methodology`, `#author`, and `#review`
+  `#evidence`, `#methodology`, `#author`, and `#review`
 - `?term=<slug>` opens the approved public entry; private or absent identifiers
   produce the same unavailable state. Generated `word/<slug>/` pages provide
   static canonical entry URLs.
@@ -244,19 +244,6 @@ Open `origin-studio.html` from the Observatory's More navigation. This is a **lo
 - The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
 
 
-## Origin Story Studio prototype
-
-Open `origin-studio.html` from the Observatory's More navigation. This is a **local-first browser prototype**, not the authenticated private Origin Story backend.
-
-- Browser microphone capture uses `MediaRecorder` after an explicit user action; pause/resume/finish, playback, and separate audio download are supported where the browser permits.
-- If recording is unavailable, Android/desktop keyboard voice typing or a pasted transcript can be used.
-- The analysis prompt preserves the exact transcript and instructs the model to separate direct statements, paraphrases, hypotheses, unknown dates, contradictions, and open questions.
-- Paste the returned analysis into its separate field; download the structured `.origin-story.json` package. The audio recording is a separate download and must be kept separately.
-- No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
-- A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
-- The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
-
-
 ## Focus Mode and personal progress
 
 Open **Focus Mode** from the main navigation. It presents one public entry at a time, with queues for missing definitions, source questions, authorship questions, and inferred meanings. Available public evidence can be inspected before marking an item reviewed or returning it later.
@@ -277,6 +264,6 @@ The lexical CI runs `node --test scripts/test_focus_mode.mjs` against synthetic 
 
 ## Public evidence coverage dashboard
 
-Open **Evidence** from the main navigation to inspect definition maturity, public witness/corpus-reference coverage, earliest-appearance dates, provenance-summary presence, undetermined authorship, and source-review flags. Counts are calculated from the loaded approved public projection only. A missing public reference does not prove that no private or external source exists. Witness/corpus records are references, not necessarily independent primary sources. No originality score or AI confidence percentage is generated.
+Open **Evidence** from the main navigation to inspect definition maturity, source-reference counts, declared evidence labels, documented versus inferred semantic relations, earliest-appearance dates, provenance summaries, undetermined authorship, and source-review flags. Search individual public entries and expand them to inspect approved public witness/corpus references, source dates, evidence labels, summaries, approved excerpts, and safe source URLs. Counts are calculated from the loaded approved public projection only. A missing public reference does not prove that no private or external source exists. Multiple references may point to one underlying source. Evidence labels describe recorded claims and are not independent validation, originality scores, or calibrated AI confidence.
 
 The evidence dashboard is descriptive and read-only. Its synthetic contract tests run in the lexical CI workflow. It does not query private archives or the Word Archive database.
