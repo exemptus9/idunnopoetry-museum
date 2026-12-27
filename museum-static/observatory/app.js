@@ -2,6 +2,7 @@ import {config} from './config.js';
 import {instantSearchMarkup, mountInstantSearch} from './instant-search.js';
 import {laboratoryMarkup, mountLaboratory} from './laboratory.js';
 import {mountReviewWorkbench} from './review.js';
+import {mountFocusMode} from './focus.js';
 import {createPublicationRequest} from './public-request.js';
 import {normalizeCatalog, searchTerms, findPublicTerm, relatedTo, publicVersions, versionAt, csvExport, publicJsonExport, featuredTerms, preparePublicChange, hasWorkingDefinition, slugify, definitionDiff, safeUrl, fold} from './model.js';
 
@@ -191,11 +192,15 @@ function setupAuthor() {
 function review() {
   return `<section class="section page-intro"><p class="eyebrow">The author’s desk / verification &amp; publication</p><h1>Your words.<br><em>Your call.</em></h1><p>Find entries that need attention, inspect their evidence, and prepare one public change or a batch. Recovery, inference, and author approval remain distinct. Visitors can inspect the queue; applying changes requires the repository owner’s GitHub authentication.</p><p><a href="#author">Individual editing &amp; relationship decisions ↗</a></p></section><section class="section" id="review-workbench"></section>`;
 }
+
+function focus() {
+  return '<div id="focus-workbench"></div>';
+}
 function render() {
   releasePage(); releasePage = () => {};
   const slug = new URLSearchParams(location.search).get('term');
   const view = slug ? 'detail' : viewName();
-  const pages = {home, archive, constellation, evolution, laboratory, methodology, author, review};
+  const pages = {home, archive, constellation, evolution, laboratory, methodology, author, review, focus};
   app.innerHTML = slug ? detail(slug) : (pages[view] || home)();
   document.querySelectorAll('[data-nav]').forEach(link => link.setAttribute('aria-current', link.dataset.nav === view ? 'page' : 'false'));
   const term = slug ? findPublicTerm(catalog, slug) : null;
@@ -213,6 +218,7 @@ function render() {
   if (view === 'laboratory') {renderSpecimen('blending'); releasePage=mountLaboratory(app,catalog.terms);}
   if (view === 'author') setupAuthor();
   if (view === 'review') mountReviewWorkbench(document.querySelector('#review-workbench'),catalog);
+  if (view === 'focus') mountFocusMode(document.querySelector('#focus-workbench'),catalog);
 }
 function updateCanonical(term) {
   document.querySelector('#term-schema')?.remove();
