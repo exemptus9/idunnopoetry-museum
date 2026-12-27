@@ -106,7 +106,12 @@ if (typeof document !== 'undefined') {
         recorder.addEventListener('dataavailable',event=>{if(event.data?.size)chunks.push(event.data);});
         recorder.addEventListener('error',event=>announce('Recording error: '+(event.error?.message||'The browser could not continue recording.')));
         recorder.addEventListener('stop',()=>{
-          if(discardRequested){discardRequested=false;chunks=[];recordingBlob=null;releaseStream();clearInterval(tick);elapsedBeforePause=0;renderTime();setState('idle');announce('Recording discarded. No audio file was saved.');return;}
+          if(discardRequested){
+            discardRequested=false;chunks=[];recordingBlob=null;releaseStream();clearInterval(tick);elapsedBeforePause=0;
+            if(recordingUrl)URL.revokeObjectURL(recordingUrl);recordingUrl=null;
+            audio.removeAttribute('src');audio.hidden=true;download.removeAttribute('href');download.hidden=true;
+            renderTime();setState('idle');announce('Recording discarded. No audio file was saved.');return;
+          }
           recordingBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
           if(recordingUrl)URL.revokeObjectURL(recordingUrl);
           recordingUrl=URL.createObjectURL(recordingBlob);audio.src=recordingUrl;audio.hidden=false;
@@ -121,10 +126,16 @@ if (typeof document !== 'undefined') {
     resume.addEventListener('click',()=>{if(recorder?.state==='paused'){startedAt=Date.now();recorder.resume();tick=setInterval(renderTime,500);setState('recording');}});
     stop.addEventListener('click',()=>{if(recorder&&['recording','paused'].includes(recorder.state))recorder.stop();});
     byId('record-discard').addEventListener('click',()=>{
-      if(recorder&&['recording','paused'].includes(recorder.state))recorder.stop();
+      if(recorder&&['recording','paused'].includes(recorder.state)){
+        discardRequested=true;
+        recorder.stop();
+        return;
+      }
       clearInterval(tick);releaseStream();chunks=[];recordingBlob=null;
       if(recordingUrl)URL.revokeObjectURL(recordingUrl);recordingUrl=null;
-      audio.removeAttribute('src');audio.hidden=true;download.hidden=true;elapsedBeforePause=0;renderTime();setState('idle');
+      audio.removeAttribute('src');audio.hidden=true;download.removeAttribute('href');download.hidden=true;
+      elapsedBeforePause=0;renderTime();setState('idle');
+      announce('Recording discarded. No audio file was saved.');
     });
     byId('generate-prompt').addEventListener('click',()=>{
       try{promptOutput.value=buildAnalysisPrompt({title:byId('story-title').value,subject:byId('story-subject').value,transcript:transcript.value,notes:byId('story-notes').value,mode:byId('analysis-mode').value});byId('prompt-panel').hidden=false;byId('copy-prompt').focus();announce('Analysis prompt prepared. Copy it into an AI conversation when you are ready.');}
