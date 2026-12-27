@@ -16,6 +16,7 @@ on:
       - museum-static/observatory/**
       - supabase/migrations/20261016_lexical_observatory.sql
       - scripts/*lexical*
+      - scripts/test_threads_performance.py
       - scripts/dom-tests/**
       - scripts/fixtures/word_archive_schema.sql
       - .github/workflows/lexical-observatory-ci.yml
