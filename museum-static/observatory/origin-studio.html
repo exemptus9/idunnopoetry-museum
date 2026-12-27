@@ -49,6 +49,16 @@
         <button class="origin-button secondary" id="copy-prompt" type="button">Copy prompt</button>
       </div>
     </section>
+    <section class="origin-panel" aria-labelledby="local-draft-heading">
+      <h2 id="local-draft-heading">Keep a working copy</h2>
+      <p>Save or restore the text fields on this device only. Saving is manual. This does not upload anything or save microphone audio; download the audio recording separately. Browser storage is not encrypted, so do not use this on a shared or untrusted device.</p>
+      <div class="origin-actions">
+        <button class="origin-button" id="save-local-draft" type="button">Save text draft on this device</button>
+        <button class="origin-button secondary" id="restore-local-draft" type="button">Restore saved draft</button>
+        <button class="origin-button secondary" id="delete-local-draft" type="button">Delete saved draft</button>
+      </div>
+      <p class="origin-status" id="local-draft-status" role="status" aria-live="polite">No draft has been saved by this page yet.</p>
+    </section>
     <section class="origin-panel" aria-labelledby="analysis-heading">
       <h2 id="analysis-heading">Bring the analysis back</h2>
       <p>Paste the AI response here after reviewing it. It remains explicitly unreviewed until you decide what to accept. The original transcript is never replaced.</p>
