@@ -221,7 +221,7 @@ function render() {
   if (view === 'author') setupAuthor();
   if (view === 'review') mountReviewWorkbench(document.querySelector('#review-workbench'),catalog);
   if (view === 'focus') mountFocusMode(document.querySelector('#focus-workbench'),catalog);
-  if (view === 'evidence') mountEvidenceCoverage(document.querySelector('#evidence-workbench'),catalog.terms);
+  if (view === 'evidence') mountEvidenceCoverage(document.querySelector('#evidence-workbench'),catalog.terms,catalog.relations);
 }
 function updateCanonical(term) {
   document.querySelector('#term-schema')?.remove();
