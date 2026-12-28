@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeCatalog} from '../museum-static/observatory/model.js';
-import {buildReviewBatch,filterReviewTerms,deskActionOperations} from '../museum-static/observatory/review.js';
+import {buildReviewBatch,filterReviewTerms,deskActionOperations,parseDefinitionProposals,definitionProposalOperations} from '../museum-static/observatory/review.js';
 import {createPublicationRequest,PUBLIC_REQUEST_PREFIX,PUBLIC_REQUEST_TITLE} from '../museum-static/observatory/public-request.js';
 
 const row=(id,extra={})=>({id,slug:`entry-${id}`,headword:`Example ${id}`,visibility:'approved_public',revision:3,stage:'forge',definition:'A developed illustrative meaning.',definitionStatus:'working_definition',classification:'coinage_candidate',formation:'blend',tags:['existing'],collections:['Collection one'],domains:['Language'],review:{state:'open',flags:['source_needed'],definitionBasis:'conversation_recovered',note:'A public review reason.'},...extra});
@@ -113,4 +113,19 @@ test('proposed-reading adoption requires a distinct explicitly hypothetical prop
 test('a Lexicon entry can retain its stage while a proposed reading remains explicitly inferred',()=>{
   const c=catalog([row('a',{stage:'lexicon',analysis:{kind:'ai_hypothesis',interpretationProposal:'An alternative provisional definition.'}})]);
   const result=buildReviewBatch(c,['a'],deskActionOperations('adopt_analysis',c.terms[0]));assert.equal(result.request.changes[0].changes.definitionStatus,'inferred_definition');assert.ok(!Object.hasOwn(result.request.changes[0].changes,'stage'));
+});
+
+test('Definition Studio proposal import validates stable IDs and refuses to overwrite existing wording',()=>{
+ const c=catalog([row('missing',{definition:'',definitionStatus:'awaiting_definition'}),row('defined')]);
+ const proposals=parseDefinitionProposals(c,[{id:'missing',definition:'A provisional lexical meaning.'}]);
+ assert.deepEqual(proposals.map(p=>p.id),['missing']);
+ const ops=definitionProposalOperations(proposals[0]);
+ assert.ok(ops.some(x=>x.field==='definitionStatus'&&x.value==='inferred_definition'));
+ assert.ok(ops.some(x=>x.field==='review.definitionBasis'&&x.value==='inferred'));
+ assert.ok(ops.some(x=>x.field==='tags'&&x.value==='ai_proposal'));
+ assert.throws(()=>parseDefinitionProposals(c,[{id:'defined',definition:'Overwrite'}]),/already has a definition/);
+ assert.throws(()=>parseDefinitionProposals(c,[{id:'unknown',definition:'No'}]),/Unknown lexical entry/);
+ assert.throws(()=>parseDefinitionProposals(c,[{id:'missing',definition:'One'},{id:'missing',definition:'Two'}]),/Duplicate proposal ID/);
+ assert.throws(()=>parseDefinitionProposals(c,[{id:'missing',definition:' '}]),/1–20,000/);
+ assert.throws(()=>parseDefinitionProposals(c,[{id:'missing',definition:'No',authorship:'author'}]),/exactly/);
 });

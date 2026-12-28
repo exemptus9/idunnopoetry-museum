@@ -120,6 +120,40 @@ export function buildReviewBatch(catalog, selectedIds, operations, publicNote = 
   if(pretty.length>60000||JSON.stringify({change_json:pretty,commit:false}).length>65535)throw new Error('This batch exceeds the workflow transport limit (60,000 prepared characters, including allowance for the input wrapper). Select fewer entries or use smaller changes.');
   return {request,proofs,unchanged};
 }
+export function parseDefinitionProposals(catalog, input) {
+  let payload;
+  try { payload = typeof input === 'string' ? JSON.parse(input) : input; }
+  catch { throw new Error('The proposal file is not valid JSON.'); }
+  const rows = Array.isArray(payload) ? payload : payload?.proposals;
+  if (!Array.isArray(rows) || !rows.length) throw new Error('Provide a nonempty JSON array of { id, definition } proposals.');
+  if (rows.length > 100) throw new Error('Import at most 100 proposals per batch.');
+  const seen = new Set();
+  return rows.map((row, index) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).some(key => !['id','definition'].includes(key)) || typeof row.id !== 'string' || typeof row.definition !== 'string') {
+      throw new Error(`Proposal ${index + 1} must contain exactly a stable id and a definition string.`);
+    }
+    if (seen.has(row.id)) throw new Error(`Duplicate proposal ID: ${row.id}`);
+    seen.add(row.id);
+    const term = catalog.terms.find(item => item.id === row.id);
+    if (!term) throw new Error(`Unknown lexical entry ID: ${row.id}`);
+    if (term.stage === 'canon') throw new Error(`${term.headword} is Canon; use its individual author-approved workflow.`);
+    if (hasWorkingDefinition(term)) throw new Error(`${term.headword} already has a definition. This importer never overwrites existing wording.`);
+    const definition = row.definition.trim();
+    if (!definition || definition.length > 20000) throw new Error(`Definition for ${term.headword} must contain 1–20,000 characters.`);
+    return { id: term.id, headword: term.headword, definition };
+  });
+}
+export function definitionProposalOperations(proposal) {
+  return [
+    {field:'definition',mode:'set',value:proposal.definition},
+    {field:'definitionStatus',mode:'set',value:'inferred_definition'},
+    {field:'review.definitionBasis',mode:'set',value:'inferred'},
+    {field:'review.flags',mode:'remove',value:'definition_needed'},
+    {field:'review.flags',mode:'add',value:'meaning_inferred'},
+    {field:'review.flags',mode:'add',value:'author_decision'},
+    {field:'tags',mode:'add',value:'ai_proposal'}
+  ];
+}
 export function mountReviewWorkbench(container,catalog) {
   let selected=new Set(),operations=[],prepared=null,activeQueue='';
   const staged=new Map();
@@ -138,6 +172,35 @@ export function mountReviewWorkbench(container,catalog) {
   const queueLabels=[['','All entries'],['open','Open questions'],['definitions','Needs definition'],['sources','Needs source'],['authorship','Authorship questions'],['inferred','Inferred meanings'],['resolved','Resolved']];
   queues.innerHTML=`<div class="desk-heading"><div><p class="eyebrow">The owner’s review desk</p><h2>Read. Check. Stage. Publish.</h2></div><p>Checkboxes stage public decisions. They do not save until you authorize the GitHub handoff.</p></div><div class="desk-queue-buttons">${queueLabels.map(([key,title])=>`<button type="button" data-desk-queue="${key}" aria-pressed="${key===''}">${esc(title)} <span>${filterReviewTerms(catalog,{queue:key}).length}</span></button>`).join('')}</div>`;
   container.querySelector('.notice').after(queues);
+  const definitionMetrics = {
+    total: catalog.terms.length,
+    defined: catalog.terms.filter(hasWorkingDefinition).length,
+    missing: catalog.terms.filter(term => !hasWorkingDefinition(term)),
+    inferred: catalog.terms.filter(term => term.definitionStatus === 'inferred_definition' || term.review?.definitionBasis === 'inferred').length,
+    recovered: catalog.terms.filter(term => ['conversation_recovered','archive_recovered'].includes(term.review?.definitionBasis)).length,
+    open: catalog.terms.filter(term => reviewOf(term).state === 'open').length
+  };
+  const dashboard = document.createElement('section');
+  dashboard.className = 'definition-studio-dashboard';
+  dashboard.setAttribute('aria-label','Definition coverage dashboard');
+  dashboard.innerHTML = `<div class="desk-heading"><div><p class="eyebrow">Definition Studio / corpus health</p><h2>${definitionMetrics.total} entries. Every meaning has a history.</h2></div><p>Coverage is measured from the current approved public snapshot. A definition can be recovered, inferred, or author-supplied; those are not interchangeable.</p></div><div class="definition-metrics">
+    <article><span>Catalog entries</span><strong>${definitionMetrics.total}</strong></article>
+    <article><span>With a definition</span><strong>${definitionMetrics.defined}</strong><small>${Math.round(definitionMetrics.defined / Math.max(1,definitionMetrics.total) * 100)}% coverage</small></article>
+    <article class="metric-attention"><span>Awaiting definition</span><strong>${definitionMetrics.missing.length}</strong><small>Priority completion queue</small></article>
+    <article><span>Inferred / AI-derived</span><strong>${definitionMetrics.inferred}</strong></article>
+    <article><span>Recovered source basis</span><strong>${definitionMetrics.recovered}</strong></article>
+    <article><span>Open editorial reviews</span><strong>${definitionMetrics.open}</strong></article>
+  </div>`;
+  container.querySelector('.notice').after(dashboard);
+  const studio = document.createElement('section');
+  studio.className = 'definition-studio-import';
+  studio.innerHTML = `<div><p class="eyebrow">Definition Studio / proposal workflow</p><h2>Develop the missing meanings.</h2><p>Export a worksheet or copy a context-rich prompt for an AI drafting pass. Import only the resulting JSON proposals. Each imported definition is marked <strong>inferred</strong>, tagged as an AI proposal, and left open for author decision. Existing definitions and Canon entries are protected.</p></div>
+    <div class="definition-studio-actions"><button type="button" class="button secondary" id="definition-download-template">Download blank worksheet</button><button type="button" class="button secondary" id="definition-copy-prompt">Copy AI drafting prompt</button></div>
+    <label for="definition-proposal-json">Import proposals (JSON array of <code>{ "id": "...", "definition": "..." }</code>)</label>
+    <textarea id="definition-proposal-json" rows="7" spellcheck="false" placeholder='[{"id":"lex-example","definition":"A provisional working definition…"}]'></textarea>
+    <div class="definition-studio-actions"><button type="button" class="button" id="definition-stage-proposals">Validate &amp; stage proposals</button><span id="definition-import-status" class="small-meta" role="status">No proposal file imported. Nothing has been changed or published.</span></div>
+    <p class="small-meta">Import stages a reviewable batch in this browser only. You must inspect every before/after record and explicitly authorize the GitHub publication workflow. No AI service is called by this static page.</p>`;
+  dashboard.after(studio);
   const quick=document.createElement('section');quick.className='desk-quick-actions';quick.innerHTML=`<p class="eyebrow">Apply to the selected checkboxes</p><div>${Object.entries(DESK_ACTIONS).map(([key,action])=>`<button class="button secondary" type="button" data-desk-action="${key}" title="${esc(action.help)}">${esc(action.label)}</button>`).join('')}</div><p id="desk-action-help" class="small-meta">Definition checked marks a wording review, not Canon or verified originality. Needs a source reopens review. Recovered wording keeps its documented source basis.</p><label>Authorship decision<select id="desk-authorship"><option value="">Choose an explicit authorship decision…</option><option>Created by the author (author confirmed)</option><option>Collaboratively revised</option><option>AI suggested; not an original-authorship claim</option><option>Existing form reinterpreted by the author</option><option>Origin undetermined</option></select></label><button class="text-button" type="button" id="desk-stage-authorship">Stage authorship decision</button><label>Evidence strength<select id="desk-evidence"><option value="">Choose after inspecting the evidence…</option>${options(evidenceStates)}</select></label><button class="text-button" type="button" id="desk-stage-evidence">Stage evidence assessment</button><p class="small-meta">Evidence strength concerns the inspected sources. It never proves absolute originality. Authorship choices are public claims requiring owner review.</p>`;
   const controls=container.querySelector('.bulk-controls');controls.querySelector('h2').innerHTML='Check the wording.<br>Keep the evidence.';controls.querySelector('h2').after(quick);
   const advanced=document.createElement('details');advanced.className='desk-advanced';advanced.innerHTML='<summary>More metadata actions</summary>';operationForm.before(advanced);advanced.append(operationForm,container.querySelector('#bulk-operation-list'));

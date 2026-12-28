@@ -56,6 +56,17 @@ jobs:
         run: python scripts/build_lexical_publication.py --input museum-static/observatory/public.json --write
       - name: Render public project thumbnails before release checks
         run: python scripts/render_project_brand_assets.py
+      - name: Render and verify the Museum social preview
+        run: python scripts/check_release.py --render-preview
+      - name: Audit the checked-in public lexical snapshot
+        run: |
+          python scripts/audit_lexical_snapshot.py --write-report | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload read-only lexical inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexical-snapshot-inventory
+          path: docs/LEXICAL_SNAPSHOT_INVENTORY.json
+          if-no-files-found: error
 
       - uses: actions/setup-node@v4
         with:
@@ -68,5 +79,11 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Actual public application interactions
         run: node scripts/test_lexical_dom.mjs
+      - name: Origin Story Studio prompt and export contracts
+        run: node --test scripts/test_origin_story_studio.mjs
+      - name: Focus Mode queue and progress contracts
+        run: node --test scripts/test_focus_mode.mjs
+      - name: Public evidence coverage metric contracts
+        run: node --test scripts/test_evidence_coverage.mjs
       - name: Lexical migration and anonymous/admin role matrix
         run: psql -v ON_ERROR_STOP=1 -f scripts/test_lexical_backend.sql

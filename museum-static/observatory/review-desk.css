@@ -63,3 +63,20 @@
   .desk-publication-handoff button { width:100%; }
 }
 @media(prefers-reduced-motion:reduce) { .desk-tray { transition:none; } }
+
+
+/* Definition Studio: coverage and guarded AI proposal intake. */
+.definition-studio-dashboard,.definition-studio-import{margin:2rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid #c4cdbb;background:#f7f6ed;color:#183536}
+.definition-studio-dashboard .desk-heading{margin-top:0}
+.definition-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.definition-metrics article{display:flex;flex-direction:column;gap:.25rem;padding:1rem;background:#fffef8;border:1px solid #d5d9cc;min-width:0}
+.definition-metrics article span,.definition-metrics article small{font-size:.7rem;color:#52625b}
+.definition-metrics article strong{font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.definition-metrics .metric-attention{border-color:#a65b3d;background:#fbf0e8}
+.definition-studio-import h2{font-size:1.6rem;margin:.2rem 0 .7rem}
+.definition-studio-import>p,.definition-studio-import>div>p{max-width:70ch;font-size:.82rem;color:#52625b}
+.definition-studio-import label{display:block;margin:.9rem 0 .4rem;font-size:.78rem;font-weight:650}
+.definition-studio-import textarea{width:100%;min-height:130px;padding:.8rem;border:1px solid #aeb9a9;background:#fffef8;color:#183536;font:.78rem/1.5 ui-monospace,monospace}
+.definition-studio-actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
+.definition-studio-actions .small-meta{flex:1;min-width:220px}
+@media(max-width:650px){.definition-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.definition-metrics article{padding:.75rem}.definition-metrics article strong{font-size:1.5rem}.definition-studio-import{padding:1rem}}
