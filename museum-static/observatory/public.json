@@ -5450,10 +5450,10 @@
       "slug": "hyperboliever",
       "headword": "Hyperboliever",
       "term": "Hyperboliever",
-      "definition": "Someone whose beliefs become exaggerated beyond the evidence; a person who doesn’t merely believe, but believes with such intensity that conviction inflates into hyperbole.",
+      "definition": "A person who interprets hyperbole, exaggeration, figurative language, or rhetorical embellishment with excessive literalness or seriousness; someone who takes a figure of speech at face value.\n\nExample: “The hyperboliever is the natural nemesis of the sarcastic speaker.”",
       "stage": "forge",
       "visibility": "approved_public",
-      "revision": 2,
+      "revision": 3,
       "formation": "Reported classification: portmanteau",
       "roots": [],
       "domains": [
@@ -5466,11 +5466,11 @@
       "authorship": "origin_undetermined",
       "evidenceStrength": "supported",
       "earliestVerifiedDate": null,
-      "provenanceSummary": "The public-post archive contains an explicit noun definition, independently matching the retained definition posters. Working wording is published under delegated editorial permission. Source dates do not establish invention dates or absolute originality.",
-      "definitionStatus": "working_definition",
+      "provenanceSummary": "The author supplied this intended meaning and usage example on 2026-12-28, clarifying and superseding the earlier public interpretation. The coinage date and historical priority remain unestablished.",
+      "definitionStatus": "author_supplied",
       "classification": "coinage_candidate",
       "editorialReview": {
-        "shortReason": "Archived source wording or documented interpretation · working definition available. Canon has not been approved."
+        "shortReason": "Author-supplied intended meaning · working definition available. Forge; Canon has not been approved."
       },
       "collections": [
         "Identity and belief"
@@ -5488,7 +5488,7 @@
           "id": "lex-hyperboliever-working-source",
           "visibility": "approved_public",
           "label": "Recovered lexical source summary",
-          "publicSummary": "The public-post archive contains an explicit noun definition, independently matching the retained definition posters.",
+          "publicSummary": "Earlier public-post archive wording documented a different interpretation and is retained as historical context, not the current author-supplied intended sense.",
           "approvedExcerpt": "",
           "sourceDate": "2026-08-18",
           "evidence": "supported",
@@ -5497,16 +5497,16 @@
       ],
       "corpus": [],
       "publication": {
-        "approvedAt": "2026-10-16T23:35:25.938714Z",
-        "approvedRevision": 2,
+        "approvedAt": "2026-12-28T00:00:00Z",
+        "approvedRevision": 3,
         "approvalMethod": "author_delegated_editorial_review"
       },
       "permalink": "word/hyperboliever/",
       "review": {
         "state": "resolved",
         "flags": [],
-        "definitionBasis": "archive_recovered",
-        "note": "Prefer the explicit published definition over name-based reconstruction. Earlier handle use does not date the definition or establish priority."
+        "definitionBasis": "author_supplied",
+        "note": "Author clarified the intended sense on 2026-12-28. The earlier public definition is retained in definition archaeology. This entry remains Forge; Canon has not been approved."
       }
     },
     {
@@ -16179,6 +16179,14 @@
       "definition": "",
       "date": "2026-11-05T22:08:41.709845Z",
       "note": "Author requested reconciliation of recent lexical intake into the public Forge. This records a working or pending entry without asserting originality or Canon status."
+    },
+    {
+      "termId": "lex-hyperboliever",
+      "version": 3,
+      "visibility": "approved_public",
+      "definition": "A person who interprets hyperbole, exaggeration, figurative language, or rhetorical embellishment with excessive literalness or seriousness; someone who takes a figure of speech at face value.\n\nExample: “The hyperboliever is the natural nemesis of the sarcastic speaker.”",
+      "date": "2026-12-28",
+      "note": "Author-supplied clarification of the intended meaning and usage example; supersedes the earlier public interpretation without erasing its history."
     }
   ]
 }
