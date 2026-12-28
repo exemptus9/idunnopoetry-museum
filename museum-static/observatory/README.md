@@ -51,13 +51,25 @@ accepted. Optional `analysis.kind: "ai_hypothesis"` displays a collapsible
 formation/interpretation/distinction proposal separate from the definition,
 with explicit limitations and a need for author review.
 
-The public snapshot checked on 28 October 2026 has 203 records: 191 Forge,
-12 Lexicon, and zero Canon. Its definition statuses comprise 81 conversation
-recoveries, 42 working definitions, 55 awaiting definition, 12 author-supplied
-definitions, and 13 inferred definitions. The live home page displayed 148
-working definitions and 55 candidates awaiting definition. These are catalog
-counts, not proof of originality or author approval. The public snapshot is not
-a backup of private editorial records.
+The 28 October 2026 public snapshot had 203 records; it is retained here
+as a historical checkpoint, not the current count. The checked-in snapshot
+audited for the 26 December 2026 Definition Studio work contains **225 public
+records**: 213 Forge, 12 Lexicon, and zero Canon. It contains 158 entries with
+developed definition wording and 67 awaiting definition. Definition statuses
+are 13 author-supplied, 81 conversation-recovered, 13 inferred, 51 working,
+and 67 awaiting definition. The separate definition-basis labels are 13
+author-supplied, 84 conversation-recovered, 50 archive-recovered, 13 inferred,
+and 65 unknown. The snapshot also contains 335 definition versions, 33 public
+relations, and 305 public history events. Review state is 145 open and 80
+resolved. Fourteen records are classified as AI suggestions; that is not the
+same measure as the 80 entries carrying a separate AI-hypothesis analysis.
+
+These are source-snapshot counts, not proof of originality, authorship, source
+completeness, or author approval. The 305-event ledger is public editorial
+history, not the private Word Archive event store. The public snapshot is not a
+backup of private editorial records. The October 28 figures and the earlier
+132-record reconciliation below remain historical checkpoints and must not be
+presented as the current catalog.
 
 An earlier reconciliation snapshot had 132 records: 120 Forge, 12 Lexicon,
 and zero Canon. The following figures describe that earlier snapshot, not the
@@ -199,3 +211,47 @@ interaction, screen-reader behavior, contrast, and responsive appearance still
 require actual browser/device QA; semantic HTML and CSS are not proof of full
 WCAG conformance. No live AI, background collision research, or private archival
 synchronization is claimed by this interface.
+
+
+## Definition Studio (December 2026)
+
+The Author's Desk review route now includes a corpus coverage dashboard and a guarded proposal-import worksheet. It counts defined, undefined, inferred, recovered, and open-review records from the loaded approved public snapshot. The worksheet exports blank `{id, definition}` rows and can copy a drafting prompt containing only public lexical metadata for entries without definitions.
+
+Import accepts only stable IDs and definition text for existing, non-Canon entries that currently have no definition. It rejects duplicate IDs, unknown IDs, malformed fields, blank/oversized definitions, and any attempt to overwrite an existing definition. Imported text is staged as `inferred_definition`, with an `inferred` evidence basis, `meaning_inferred` and `author_decision` review flags, and an `ai_proposal` tag. It is not automatically accepted, promoted to Lexicon, or made Canon. The exact batch remains subject to the existing before/after review, owner-authenticated GitHub workflow, and explicit publication confirmation. The static interface does not call an AI service; the operator obtains candidate text separately and imports it for review.
+
+The dashboard and importer do not claim a numerical probability of correctness. AI confidence is not a calibrated statistic and must not be fabricated.
+
+## Read-only public snapshot integrity audit
+
+The repository CI runs `python scripts/audit_lexical_snapshot.py` against the checked-in `public.json` and `history.json`. It checks stable identity uniqueness, relation/version references, public visibility, and obvious private-field leakage; it reports exact source SHA-256 hashes and coverage counts. It never reads the private Word Archive backend and never edits public data. The JSON report is uploaded as the `lexical-snapshot-inventory` workflow artifact. This is a structural audit, not proof of authorship or database parity.
+
+## Provenance research and voice-origin workflow
+
+- [Origin Story Studio specification](../../docs/ORIGIN_STORY_STUDIO_SPEC.md): private voice narration, transcript preservation, AI summaries with source anchors, editorial approval, and privacy boundaries.
+- [Lexical Provenance Research Protocol](../../docs/LEXICAL_PROVENANCE_RESEARCH_PROTOCOL.md): source census, claim-level evidence, date precision, candidate reconciliation, and per-entry coverage metrics.
+
+
+## Origin Story Studio prototype
+
+Open `origin-studio.html` from the Observatory's More navigation. This is a **local-first browser prototype**, not the authenticated private Origin Story backend.
+
+- Browser microphone capture uses `MediaRecorder` after an explicit user action; pause/resume/finish, playback, and separate audio download are supported where the browser permits.
+- If recording is unavailable, Android/desktop keyboard voice typing or a pasted transcript can be used.
+- The analysis prompt preserves the exact transcript and instructs the model to separate direct statements, paraphrases, hypotheses, unknown dates, contradictions, and open questions.
+- Paste the returned analysis into its separate field; download the structured `.origin-story.json` package. The audio recording is a separate download and must be kept separately.
+- No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
+- A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
+- The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
+
+
+## Origin Story Studio prototype
+
+Open `origin-studio.html` from the Observatory's More navigation. This is a **local-first browser prototype**, not the authenticated private Origin Story backend.
+
+- Browser microphone capture uses `MediaRecorder` after an explicit user action; pause/resume/finish, playback, and separate audio download are supported where the browser permits.
+- If recording is unavailable, Android/desktop keyboard voice typing or a pasted transcript can be used.
+- The analysis prompt preserves the exact transcript and instructs the model to separate direct statements, paraphrases, hypotheses, unknown dates, contradictions, and open questions.
+- Paste the returned analysis into its separate field; download the structured `.origin-story.json` package. The audio recording is a separate download and must be kept separately.
+- No upload, network transcription, AI API call, cloud persistence, login, or publication occurs in this prototype. Data in the page is lost on reload unless downloaded.
+- A downloaded package is a local file. Do not place it in the public repository or public snapshot. Future authenticated persistence must use the existing Word Archive backend only after reconciling its current schema and authorization model.
+- The prototype does not automatically transcribe the audio or claim that a summary is verified. Review machine transcription and AI output before attaching either to a lexical record.
